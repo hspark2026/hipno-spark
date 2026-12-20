@@ -295,7 +295,7 @@ function ProductCard({ product }: { product: Product }) {
   const discount = Math.round(((product.mrp - product.price) / product.mrp) * 100);
 
   const orderMessage = `Hello HIPNO-SPARK!\n\nI want to order:\nProduct: ${product.name}\nWeight: ${product.weight}\nWax: ${product.wax}\nPrice: ₹${product.price}\nDelivery City: \n\nPlease share availability and delivery details.`;
- 
+
   return (
     <article className="bg-[#121212] border border-[#D4AF37]/30 rounded-2xl overflow-hidden flex flex-col hover:border-[#D4AF37] transition-all duration-300 shadow-xl shadow-black/40">
       <div className="relative bg-black h-72 w-full overflow-hidden">
