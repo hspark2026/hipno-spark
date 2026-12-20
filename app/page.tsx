@@ -192,11 +192,7 @@ images: [
 ],
 
 
-const whatsappText = encodeURIComponent(
-  `Hi HIPNO-SPARK!
-
-I want to order:
-
+const whatsappText = encodeURIComponent("Hi HIPNO-SPARK! I want to order " + product.name + " (" + product.weight + ") - Rs." + product.price);
 Product: ${product.name}
 Weight: ${product.weight}
 Wax: ${product.wax}
