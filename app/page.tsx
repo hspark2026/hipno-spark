@@ -155,80 +155,58 @@ const products: Product[] = [
     ],
   },
   {
-    id: 9,
-    name: "Ice Berg",
-    subtitle: "Crystal Cool Aquatic Gel & Soy Candle",
-    description: "Crisp glacial breeze meets crystal-clear gel and creamy soy wax.",
-    features: ["Crystal Gel & Soya Wax Fusion", "Cool Refreshing Notes", "Luxury Home Decor"],
-    wax: "Soya Wax & Gel Wax",
-    weight: "510g",
-    mrp: 1450,
-    price: 550,
-    images: [
-      "/product9/image_2fa4184a.jpg",
-      "/product9/image_7b94fd71.jpg",
-      "/product9/iceberg-home-decor-atlantic-iceberg-fragrance-candle-1-hs-original-imahtmakj2ggjvph.jpeg",
-      "/product9/iceberg-home-decor-atlantic-iceberg-fragrance-candle-1-hs-original-imahtmamyqptnmyd.jpeg",
-    ],
-  },
-  {
-    id: 10,
-    name: "Ocean Breeze",
-    subtitle: "Coastal Seashell & Ocean Pearls Candle",
-    description: "A serene seaside inspired candle with ocean mist fragrance and handcrafted seashell details.",
-    features: ["Embedded Ocean Pearls", "Fresh Coastal Fragrance", "Artisan Beach Theme"],
-    wax: "Soya Wax with Ocean Pearls",
-    weight: "510g",
-    mrp: 1450,
-    price: 550,
-    images: [
-      "/product10/image_7e43c17b.jpg",
-      "/product10/image_8db21a33.jpg",
-      "/product10/ocean-breeze-home-decor-ocean-breeze-scented-soy-wax-candle-in-original-imahtznkh9zzz6yx.jpeg",
-      "/product10/ocean-breeze-home-decor-ocean-breeze-scented-soy-wax-candle-in-original-imahtzpvaz3ahzym.jpeg",
-    ],
-  },
-  {
-    id: 11,
-    name: "Lavender",
-    subtitle: "Calming French Lavender Soy Candle",
-    description: "Pure soothing lavender fragrance captured in hand-poured soy wax.",
-    features: ["Calming Lavender Aroma", "Pure Eco-Friendly Soya Wax", "Elegant Home Fragrance"],
-    wax: "100% Soya Wax",
-    weight: "472g",
-    mrp: 1150,
-    price: 450,
-    images: [
-      "/product11/image_9426f158.jpg",
-      "/product11/image_caf23a82.jpg",
-      "/product11/lavender-home-decor-aromatic-lavender-scented-candle-1-lfpc300ml-original-imaht9u5ehbajghv.jpeg",
-      "/product11/lavender-home-decor-aromatic-lavender-scented-candle-1-lfpc300ml-original-imaht9u5t74k7zhx.jpeg",
-    ],
-  },
-  {
-    id: 12,
-    name: "Rose",
-    subtitle: "Velvet Red Rose Romantic Soy Candle",
-    description: "Velvety rose fragrance infused into pure soy wax for romantic evenings.",
-    features: ["Rich Rose Fragrance", "Natural Hand-Poured Soy Wax", "Gift-Ready Presentation"],
-    wax: "100% Soya Wax",
-    weight: "472g",
-    mrp: 1150,
-    price: 450,
-    images: [
-      "/product12/image_2bc05f0a.jpg",
-      "/product12/image_52c1dc3a.jpg",
-      "/product12/rose-home-decor-rose-fragrance-premium-scented-soy-wax-candle-1-original-imaht9vtswujhgsy.jpeg",
-      "/product12/rose-home-decor-rose-fragrance-premium-scented-soy-wax-candle-1-original-imaht9vtycrxhggm.jpeg",
-    ],
-  },
-];
+    
+// Product 9 - Ice Berg
+images: [
+  "/product9/image_2fa4184a.jpg",
+  "/product9/image_7b94fd71.jpg",
+  "/product9/iceberg-home-decor-atlantic-iceberg-fragrance-candle-1-hs-original-imahtmakj2ggjvph.jpeg",
+  "/product9/iceberg-home-decor-atlantic-iceberg-fragrance-candle-1-hs-original-imahtmamyqptnmyd.jpeg",
+],
 
-const WHATSAPP_NUMBER = "918535035135";
+// Product 10 - Ocean Breeze
+images: [
+  "/product10/image_7e43c17b.jpg",
+  "/product10/image_8db21a33.jpg",
+  "/product10/ocean-breeze-home-decor-ocean-breeze-scented-soy-wax-candle-in-original-imahtznkh9zzz6yx.jpeg",
+  "/product10/ocean-breeze-home-decor-ocean-breeze-scented-soy-wax-candle-in-original-imahtzpvaz3ahzym.jpeg",
+],
 
-function whatsappLink(message: string) {
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-}
+// Product 11 - Lavender
+images: [
+  "/product11/image_9426f158.jpg",
+  "/product11/image_caf23a82.jpg",
+  "/product11/lavender-home-decor-aromatic-lavender-scented-candle-1-lfpc300ml-original-imaht9u5ehbajghv.jpeg",
+  "/product11/lavender-home-decor-aromatic-lavender-scented-candle-1-lfpc300ml-original-imaht9u5t74k7zhx.jpeg",
+],
+
+// Product 12 - Rose
+images: [
+  "/product12/image_2bc05f0a.jpg",
+  "/product12/image_52c1dc3a.jpg",
+  "/product12/rose-home-decor-rose-fragrance-premium-scented-soy-wax-candle-1-original-imaht9vtswujhgsy.jpeg",
+  "/product12/rose-home-decor-rose-fragrance-premium-scented-soy-wax-candle-1-original-imaht9vtycrxhggm.jpeg",
+],
+
+
+const whatsappText = encodeURIComponent(
+  `Hi HIPNO-SPARK!
+
+I want to order:
+
+Product: ${product.name}
+Weight: ${product.weight}
+Wax: ${product.wax}
+Price: ₹${product.price}
+
+Location: Dehradun, Uttarakhand
+
+Please share availability and delivery details.`
+);
+
+const whatsappUrl =
+  `https://wa.me/918535035135?text=${whatsappText}`;
+
 
 function ProductCard({ product }: { product: Product }) {
   const [activeImg, setActiveImg] = useState(product.images[0]);
@@ -317,17 +295,15 @@ Please share availability and delivery details.`;
           </span>
         </div>
 
-        <a
-          href={whatsappLink(orderMessage)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-5 block w-full text-center bg-[#D4AF37] text-black font-bold py-3 rounded-xl hover:bg-[#F3E5AB] transition"
-        >
-          Order on WhatsApp
-        </a>
-      </div>
-    </article>
-  );
+        
+<a
+  href={whatsappUrl}
+  target="_blank"
+  rel="noopener noreferrer"
+  className="block w-full text-center bg-[#D4AF37] text-black font-bold py-3 rounded-xl hover:bg-[#F3E5AB] transition"
+>
+  Order on WhatsApp
+</a>
 }
 
 export default function Home() {
