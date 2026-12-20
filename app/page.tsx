@@ -43,7 +43,7 @@ export default function Home() {
             <h3 className="text-xl font-bold text-[#D4AF37]">🕯 Vanilla Dream</h3>
             <p className="text-gray-300 mt-2 text-lg">₹699</p>
             <a 
-              href="https://wa.me"
+              href="https://wa.me."
               target="_blank"
               className="inline-block mt-5 px-6 py-2 bg-[#D4AF37] text-black font-semibold rounded-full hover:bg-[#F3E5AB] transition"
             >
@@ -56,7 +56,7 @@ export default function Home() {
             <h3 className="text-xl font-bold text-[#D4AF37]">🌹 Rose Luxury</h3>
             <p className="text-gray-300 mt-2 text-lg">₹799</p>
             <a 
-              href="https://wa.me"
+              href="https://wa.me."
               target="_blank"
               className="inline-block mt-5 px-6 py-2 bg-[#D4AF37] text-black font-semibold rounded-full hover:bg-[#F3E5AB] transition"
             >
@@ -69,7 +69,7 @@ export default function Home() {
             <h3 className="text-xl font-bold text-[#D4AF37]">🌊 Ocean Breeze</h3>
             <p className="text-gray-300 mt-2 text-lg">₹899</p>
             <a 
-              href="https://wa.me"
+              href="https://wa.me."
               target="_blank"
               className="inline-block mt-5 px-6 py-2 bg-[#D4AF37] text-black font-semibold rounded-full hover:bg-[#F3E5AB] transition"
             >
