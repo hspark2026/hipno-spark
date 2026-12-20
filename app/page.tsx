@@ -84,10 +84,10 @@ const products: Product[] = [
     mrp: 1150,
     price: 450,
     images: [
-      "/Product3/61pEz7ld3NL._SL1024_.jpg",
+      "/Product3/image_SL1024_.jpg",
       "/Product3/image_8b7f712e.jpg",
-      "/Product3/image_aaa64426.jpg",
-      "/Product3/image_fb029c9c.jpg",
+      "/Product3/cimage_aaa64426.jpg",
+      "/Product3/cimage_fb029c9c.jpg",
     ],
   },
   {
@@ -108,7 +108,8 @@ const products: Product[] = [
     images: [
       "/Product4/image_1545b2c8.jpg",
       "/Product4/image_7cefb797.jpg",
-      "/Product4/image_cf6bd64c.jpg",
+      "/Product4/image_80e524a7.jpg",
+      "/Product4/image_cf6bd65c.jpg",
     ],
   },
   {
@@ -193,7 +194,7 @@ const products: Product[] = [
     mrp: 1450,
     price: 550,
     images: [
-      "/product8/61xGQLuMdOL._SL1200_.jpg",
+      "/product8/image_coffee_topbottom.jpg",
       "/product8/image_abb6c3dd.jpg",
       "/product8/image_d5ac9743.jpg",
       "/product8/image_f532ac78.jpg",
@@ -293,8 +294,8 @@ function ProductCard({ product }: { product: Product }) {
   const [activeImg, setActiveImg] = useState(product.images[0]);
   const discount = Math.round(((product.mrp - product.price) / product.mrp) * 100);
 
-  const orderMessage = `Hello HIPNO-SPARK!\n\nI want to order:\nProduct: ${product.name}\nWeight: ${product.weight}\nWax: ${product.wax}\nPrice: ₹${product.price}\nLocation: Dehradun, Uttarakhand\n\nPlease share availability and delivery details.`;
-
+  const orderMessage = `Hello HIPNO-SPARK!\n\nI want to order:\nProduct: ${product.name}\nWeight: ${product.weight}\nWax: ${product.wax}\nPrice: ₹${product.price}\nDelivery City: \n\nPlease share availability and delivery details.`;
+ 
   return (
     <article className="bg-[#121212] border border-[#D4AF37]/30 rounded-2xl overflow-hidden flex flex-col hover:border-[#D4AF37] transition-all duration-300 shadow-xl shadow-black/40">
       <div className="relative bg-black h-72 w-full overflow-hidden">
