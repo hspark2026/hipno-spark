@@ -7,6 +7,8 @@ interface Product {
   id: number;
   name: string;
   subtitle: string;
+  description: string;
+  features: string[];
   wax: string;
   weight: string;
   mrp: number;
@@ -18,7 +20,14 @@ const products: Product[] = [
   {
     id: 1,
     name: "Fresh Oudh",
-    subtitle: "Floral Soy Candle",
+    subtitle: "Royal Woody & Floral Soy Candle",
+    description:
+      "Rich, warm, and deeply grounding woody oudh notes paired with a handcrafted floral bloom for a royal ambiance.",
+    features: [
+      "100% Pure Eco-Friendly Soya Wax",
+      "Smoke-Free & Clean Cotton Wick",
+      "Long-Lasting Royal Oudh Aroma",
+    ],
     wax: "100% Soya Wax",
     weight: "472g",
     mrp: 1150,
@@ -33,7 +42,14 @@ const products: Product[] = [
   {
     id: 2,
     name: "Vanilla",
-    subtitle: "Luxury Scented Candle",
+    subtitle: "Warm & Creamy Luxury Candle",
+    description:
+      "Sweet, comforting Madagascar vanilla bean aroma that fills your bedroom or living space with cozy warmth.",
+    features: [
+      "100% Natural Soya Wax Blend",
+      "Soothing & Stress-Relieving Scent",
+      "Hand-Poured Aesthetic Jar",
+    ],
     wax: "100% Soya Wax",
     weight: "452g",
     mrp: 1150,
@@ -48,7 +64,14 @@ const products: Product[] = [
   {
     id: 3,
     name: "Orange",
-    subtitle: "Citrus Scented Candle",
+    subtitle: "Zesty Citrus & Uplifting Candle",
+    description:
+      "Bursting with sun-ripened sweet orange zest to instantly refresh your mood and energize your workspace.",
+    features: [
+      "Pure Soya Wax with Citrus Oils",
+      "Uplifting & Mood-Boosting Aroma",
+      "Clean, Even & Soot-Free Burn",
+    ],
     wax: "100% Soya Wax",
     weight: "472g",
     mrp: 1150,
@@ -62,8 +85,15 @@ const products: Product[] = [
   },
   {
     id: 4,
-    name: "Orange (Large)",
-    subtitle: "Signature Citrus Edition",
+    name: "Orange (Signature 495g)",
+    subtitle: "Extra-Large Citrus Edition",
+    description:
+      "Our heavy 495g citrus masterpiece crafted for extended burn hours with vibrant, crisp orange fragrance.",
+    features: [
+      "Extra-Heavy 495g Long Burn",
+      "100% Hand-Poured Soya Wax",
+      "Ideal for Gifting & Living Rooms",
+    ],
     wax: "100% Soya Wax",
     weight: "495g",
     mrp: 1150,
@@ -77,7 +107,14 @@ const products: Product[] = [
   {
     id: 5,
     name: "Jasmine",
-    subtitle: "Ivory Flower Candle",
+    subtitle: "Ivory Flower & Mogra Bloom Candle",
+    description:
+      "Delicate, intoxicating night-blooming jasmine fragrance sculpted into an elegant ivory floral centerpiece.",
+    features: [
+      "Intricate Hand-Sculpted Flower",
+      "100% Pure Soya Wax Formula",
+      "Calming Traditional Floral Scent",
+    ],
     wax: "100% Soya Wax",
     weight: "362g",
     mrp: 950,
@@ -92,7 +129,14 @@ const products: Product[] = [
   {
     id: 6,
     name: "Lemongrass",
-    subtitle: "Refreshing Herbal Candle",
+    subtitle: "Crisp Herbal & Spa Refresh Candle",
+    description:
+      "Freshly crushed lemongrass leaves with subtle herbal notes to bring a luxury spa vibe right into your home.",
+    features: [
+      "Natural Air-Purifying Aroma",
+      "100% Pure Eco Soya Wax",
+      "Perfect for Meditation & Spa",
+    ],
     wax: "100% Soya Wax",
     weight: "472g",
     mrp: 1150,
@@ -107,7 +151,14 @@ const products: Product[] = [
   {
     id: 7,
     name: "Ylang Ylang",
-    subtitle: "Exotic Floral Candle",
+    subtitle: "Exotic Tropical Floral Candle",
+    description:
+      "Sweet, exotic ylang-ylang blossoms blended to promote deep relaxation, harmony, and peaceful evenings.",
+    features: [
+      "Aromatherapy Relaxation Blend",
+      "100% Natural Soya Wax",
+      "Slow, Even & Smokeless Burn",
+    ],
     wax: "100% Soya Wax",
     weight: "452g",
     mrp: 1150,
@@ -122,7 +173,14 @@ const products: Product[] = [
   {
     id: 8,
     name: "Cold Coffee",
-    subtitle: "Artisan Café Edition",
+    subtitle: "Artisan Café Layered Wax Candle",
+    description:
+      "Looks and smells just like a chilled café cold coffee—crafted with dual-layer Soya & Gel wax for coffee lovers.",
+    features: [
+      "Dual-Layer Soya & Gel Wax Art",
+      "Rich Roasted Coffee Bean Aroma",
+      "510g Designer Glass Statement Piece",
+    ],
     wax: "Soya Wax & Gel Wax",
     weight: "510g",
     mrp: 1450,
@@ -137,7 +195,14 @@ const products: Product[] = [
   {
     id: 9,
     name: "Ice Berg",
-    subtitle: "Cool Aquatic Edition",
+    subtitle: "Crystal Cool Aquatic Gel & Soy Candle",
+    description:
+      "Crisp glacial breeze meets crystal-clear gel and creamy soy wax for a stunning visual glow and cool freshness.",
+    features: [
+      "Crystal Gel & Soya Wax Fusion",
+      "Cool, Crisp & Refreshing Notes",
+      "510g Luxury Home Decor Piece",
+    ],
     wax: "Soya Wax & Gel Wax",
     weight: "510g",
     mrp: 1450,
@@ -150,8 +215,15 @@ const products: Product[] = [
   {
     id: 10,
     name: "Ocean Breeze",
-    subtitle: "With Ocean Pearls",
-    wax: "Soya Wax & Ocean Pearls",
+    subtitle: "Coastal Seashell & Ocean Pearls Candle",
+    description:
+      "Evokes a serene seaside escape with salty ocean mist fragrance, handcrafted seashells, and shimmering ocean pearls.",
+    features: [
+      "Embedded with Ocean Pearls",
+      "Fresh Coastal Marine Fragrance",
+      "510g Artisan Beach-Theme Jar",
+    ],
+    wax: "Soya Wax with Ocean Pearls",
     weight: "510g",
     mrp: 1450,
     price: 550,
@@ -163,7 +235,14 @@ const products: Product[] = [
   {
     id: 11,
     name: "Lavender",
-    subtitle: "Calming Aroma Candle",
+    subtitle: "Calming French Lavender Soy Candle",
+    description:
+      "Pure, soothing lavender fields captured in hand-poured soy wax to calm the mind and improve sleep quality.",
+    features: [
+      "Promotes Deep Sleep & Calm",
+      "100% Pure Eco-Friendly Soya Wax",
+      "Clean, Long-Lasting Floral Throw",
+    ],
     wax: "100% Soya Wax",
     weight: "472g",
     mrp: 1150,
@@ -176,7 +255,14 @@ const products: Product[] = [
   {
     id: 12,
     name: "Rose",
-    subtitle: "Romantic Floral Candle",
+    subtitle: "Velvet Red Rose Romantic Soy Candle",
+    description:
+      "Lush, velvety damask rose petals infused into pure soy wax—crafted for romantic evenings and special celebrations.",
+    features: [
+      "Rich Velvet Rose Petals Aroma",
+      "100% Natural Hand-Poured Soy Wax",
+      "Luxury Gift-Ready Presentation",
+    ],
     wax: "100% Soya Wax",
     weight: "472g",
     mrp: 1150,
@@ -194,11 +280,11 @@ function ProductCard({ product }: { product: Product }) {
   const whatsappText = encodeURIComponent(
     `Hi HIPNO-SPARK! I want to order:\n*Product:* ${product.name} (${product.weight})\n*Wax:* ${product.wax}\n*Price:* ₹${product.price}/-`
   );
+  const whatsappUrl = `https://wa.me{whatsappText}`;
 
   return (
     <div className="bg-[#121212] border border-[#D4AF37]/30 rounded-2xl overflow-hidden flex flex-col justify-between hover:border-[#D4AF37] transition shadow-lg shadow-black/60">
       <div>
-        {/* Main Image */}
         <div className="relative bg-black h-72 w-full overflow-hidden">
           <img
             src={activeImg}
@@ -208,14 +294,17 @@ function ProductCard({ product }: { product: Product }) {
           <span className="absolute top-3 left-3 bg-[#D4AF37] text-black text-xs font-bold px-3 py-1 rounded-full">
             {discount}% OFF
           </span>
+          <span className="absolute bottom-3 right-3 bg-black/80 text-[#F3E5AB] text-xs font-semibold px-3 py-1 rounded-full border border-[#D4AF37]/30">
+            {product.weight}
+          </span>
         </div>
 
-        {/* Thumbnails */}
         {product.images.length > 1 && (
           <div className="flex gap-2 px-4 pt-3 justify-center">
             {product.images.map((img, idx) => (
               <button
                 key={idx}
+                type="button"
                 onClick={() => setActiveImg(img)}
                 className={`w-12 h-12 rounded-lg overflow-hidden border-2 transition ${
                   activeImg === img
@@ -229,108 +318,13 @@ function ProductCard({ product }: { product: Product }) {
           </div>
         )}
 
-        {/* Details */}
         <div className="p-5 text-left">
           <h3 className="text-xl font-bold text-[#F3E5AB]">{product.name}</h3>
           <p className="text-xs text-[#D4AF37] uppercase tracking-wider mt-0.5">
             {product.subtitle}
           </p>
 
-          <div className="mt-3 space-y-1 text-xs text-gray-300">
-            <p>
-              <span className="text-gray-500">Wax:</span> {product.wax}
-            </p>
-            <p>
-              <span className="text-gray-500">Net Weight:</span> {product.weight}
-            </p>
-          </div>
-        </div>
-      </div>
+          <p className="mt-3 text-xs text-gray-300 leading-relaxed">
+            {product.description}
+          </p>
 
-      {/* Price & Buy Button */}
-      <div className="px-5 pb-5 pt-2">
-        <div className="flex items-baseline gap-3 mb-4">
-          <span className="text-2xl font-bold text-[#D4AF37]">₹{product.price}/-</span>
-          <span className="text-sm text-gray-500 line-through">MRP ₹{product.mrp}</span>
-        </div>
-
-        <a
-          href={`https://wa.me{whatsappText}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="block w-full text-center py-3 bg-gradient-to-r from-[#b8860b] via-[#f3e5ab] to-[#d4af37] text-black font-bold text-sm tracking-wider uppercase rounded-xl hover:opacity-90 transition"
-        >
-          Order on WhatsApp
-        </a>
-      </div>
-    </div>
-  );
-}
-
-export default function Home() {
-  return (
-    <main className="min-h-screen bg-[#080808] text-white">
-      {/* Navbar */}
-      <Navbar />
-
-      {/* Hero Section */}
-      <section className="text-center py-16 px-6 bg-gradient-to-b from-[#141109] via-[#080808] to-[#080808]">
-        <img
-          src="/logo.png"
-          alt="HIPNO-SPARK Logo"
-          className="w-40 h-auto mx-auto mb-5 rounded-xl shadow-lg shadow-amber-500/10"
-        />
-        <h1 className="text-4xl md:text-5xl font-bold tracking-widest text-[#F3E5AB]">
-          HIPNO-SPARK
-        </h1>
-        <p className="text-xs tracking-[0.35em] text-[#D4AF37] uppercase mt-2 font-semibold">
-          IGNITE YOUR IMPACT
-        </p>
-        <p className="mt-4 text-lg text-gray-300 max-w-xl mx-auto">
-          Luxury Handmade Soy & Gel Wax Candles crafted to create warmth, elegance and unforgettable moments.
-        </p>
-        <a
-          href="#collection"
-          className="inline-block mt-7 px-8 py-3 bg-gradient-to-r from-[#b8860b] via-[#f3e5ab] to-[#d4af37] text-black font-semibold tracking-wider rounded-full hover:opacity-90 transition"
-        >
-          Explore 12 Fragrances
-        </a>
-      </section>
-
-      {/* Full 12-Product Catalog */}
-      <section id="collection" className="py-16 px-6 max-w-7xl mx-auto">
-        <h2 className="text-3xl font-semibold text-center mb-3 text-[#F3E5AB] tracking-wider">
-          Exclusive Candle Collection
-        </h2>
-        <p className="text-center text-gray-400 text-sm mb-12">
-          Tap thumbnails to preview angles • Direct WhatsApp ordering available
-        </p>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {products.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
-      </section>
-
-      {/* About */}
-      <section className="py-20 bg-[#0d0d0d] border-y border-[#D4AF37]/15 text-center px-6">
-        <h2 className="text-3xl font-semibold text-[#F3E5AB] tracking-wider">About Us</h2>
-        <p className="mt-4 max-w-2xl mx-auto text-gray-300">
-          HIPNO-SPARK is a luxury candle brand focused on handcrafted designs,
-          100% pure soy & gel wax creations, premium fragrance oils, and aesthetic home decor experiences.
-        </p>
-      </section>
-
-      {/* Contact */}
-      <section className="py-20 px-6">
-        <Contact />
-      </section>
-
-      {/* Footer */}
-      <footer className="py-6 text-center text-gray-400 border-t border-[#D4AF37]/20">
-        © 2026 HIPNO-SPARK. All rights reserved. | Ignite Your Impact
-      </footer>
-    </main>
-  );
-}
