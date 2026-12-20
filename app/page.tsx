@@ -63,12 +63,13 @@ const products: Product[] = [
     weight: "472g",
     mrp: 1150,
     price: 450,
-    images: [
-      "/Product3/51pEz7ld3NL._SL1024_.jpg",
-      "/Product3/image_8b7f712e.jpg",
-      "/Product3/image_aaa64425.jpg",
-      "/Product3/image_fb029c9c.jpg",
-    ],
+    
+images: [
+  "/Product3/61pEz7ld3NL._SL1024_.jpg",
+  "/Product3/image_8b7f712e.jpg",
+  "/Product3/image_aaa64426.jpg",
+  "/Product3/image_fb029c9c.jpg",
+],
   },
   {
     id: 4,
@@ -76,15 +77,16 @@ const products: Product[] = [
     subtitle: "Extra-Large Citrus Edition",
     description: "Our heavy citrus masterpiece crafted with vibrant orange fragrance.",
     features: ["Extra-Heavy 495g Candle", "Hand-Poured Soya Wax", "Ideal for Gifting"],
-    wax: "100% Soya Wax",
+    wax: "Soya Wax and Gel Wax",
     weight: "495g",
     mrp: 1150,
     price: 450,
-    images: [
-      "/Product4/image_1545b2c8.jpg",
-      "/Product4/image_7cefb797.jpg",
-      "/Product4/image_cf5bd64c.jpg",
-    ],
+    
+images: [
+  "/Product4/image_1545b2c8.jpg",
+  "/Product4/image_7cefb797.jpg",
+  "/Product4/image_cf6bd64c.jpg",
+],
   },
   {
     id: 5,
@@ -147,12 +149,13 @@ const products: Product[] = [
     weight: "510g",
     mrp: 1450,
     price: 550,
-    images: [
-      "/product8/51xGQLuMdCL._SL1200_.jpg",
-      "/product8/image_abb6c3dd.jpg",
-      "/product8/image_d5ac9743.jpg",
-      "/product8/image_f532ac78.jpg",
-    ],
+    
+images: [
+  "/product8/61xGQLuMdOL._SL1200_.jpg",
+  "/product8/image_abb6c3dd.jpg",
+  "/product8/image_d5ac9743.jpg",
+  "/product8/image_f532ac78.jpg",
+],
   },
   {
     
