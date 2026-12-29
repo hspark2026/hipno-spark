@@ -1,4 +1,4 @@
-"import products from \"../../data/amazon-products.json\";
+import products from \"../../data/amazon-products.json\";
 
 type AmazonProduct = {
   asin: string;
