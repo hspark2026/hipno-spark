@@ -37,7 +37,7 @@
     "sku": "3Y-J1C1-TABT",
     "name": "HIPNO-SPARK Orange Scented Soy and Gel Wax Candle, Handmade Flower Top Glass Jar Candle for Home Decor and Gifting",
     "description": "Brighten your home with the HIPNO-SPARK Orange scented candle, featuring a distinctive flower-inspired layered design in a glass jar. Made using soy and gel wax, this decorative candle brings a fresh orange flower fragrance to living rooms, bedrooms and quiet indoor settings. Its elegant presentation also complements festive displays and fragrance gift collections. Burn on a stable, heat-resistant surface away from children, pets and flammable items. Never leave a burning candle unattended.",
-    "price": 399,
+    "price": 420,
     "quantity": "10",
     "status": "Active",
     "fulfillmentChannel": "DEFAULT",
@@ -49,7 +49,12 @@
       "/Product3/image_8b7f712e.jpg",
       "/Product3/cimage_aaa64426.jpg",
       "/Product3/cimage_fb029c9c.jpg"
-    ]
+    ],
+    "capacityMl": 300,
+    "mrp": 1150,
+    "businessMrp": 999,
+    "businessPrice": 399,
+    "variationParentAsin": "B0HY7PRSBF"
   },
   {
     "asin": "B0HM3NGFRD",
@@ -103,7 +108,7 @@
     "sku": "93-MOQ8-BV0X",
     "name": "HIPNO-SPARK Ocean Breeze Scented Soy Wax Candle in Glass Jar, Ocean-Inspired Decorative Candle for Home Decor and Gifting",
     "description": "Refresh your indoor ambience with this HIPNO-SPARK Ocean Breeze scented soy wax candle. Its ocean-inspired decorative design, layered blue and cream tones and clear glass jar make it an attractive home fragrance accent. Enjoy the fresh ocean breeze fragrance during quiet evenings, reading time or special occasions. The glass jar can complement bedroom, living room and shelf displays, and the candle makes a thoughtful gift. Follow safe candle-burning practices and keep the flame away from children, pets and flammable items.",
-    "price": 399,
+    "price": 420,
     "quantity": "10",
     "status": "Active",
     "fulfillmentChannel": "DEFAULT",
@@ -115,7 +120,12 @@
       "/product10/image_8db21a33.jpg",
       "/product10/ocean-breeze-home-decor-ocean-breeze-scented-soy-wax-candle-in-original-imahtznkh9zzz6yx.jpeg",
       "/product10/ocean-breeze-home-decor-ocean-breeze-scented-soy-wax-candle-in-original-imahtzpvaz3ahzym.jpeg"
-    ]
+    ],
+    "capacityMl": 300,
+    "mrp": 1150,
+    "businessMrp": 999,
+    "businessPrice": 399,
+    "variationParentAsin": "B0HY7PRSBF"
   },
   {
     "asin": "B0HNT6MQSQ",
@@ -178,7 +188,7 @@
     "sku": "FB-4VB6-7TDY",
     "name": "HIPNO-SPARK Cold Coffee Shake Scented Candle, 300 ml, Soy and Gel Wax in Glass Jar, Coffee-Inspired Home Decor and Gifting",
     "description": "Bring the inviting aroma of coffee and a distinctive café-inspired look to your home with this HIPNO-SPARK Cold Coffee Shake scented candle. Presented in a 300 ml glass jar, the soy and gel wax design creates an attractive coffee-inspired layered appearance. Display it on a coffee table, desk or shelf, or enjoy its fragrance during quiet evenings and special occasions. The decorative jar also makes it a thoughtful gift for coffee lovers. This is a decorative candle, not a food or drink. Burn on a stable, heat-resistant surface away from children, pets, drafts and flammable materials. Never leave a burning candle unattended.",
-    "price": 399,
+    "price": 420,
     "quantity": "100",
     "status": "Active",
     "fulfillmentChannel": "DEFAULT",
@@ -190,7 +200,12 @@
       "/product8/image_abb6c3dd.jpg",
       "/product8/image_d5ac9743.jpg",
       "/product8/image_f532ac78.jpg"
-    ]
+    ],
+    "capacityMl": 300,
+    "mrp": 1150,
+    "businessMrp": 999,
+    "businessPrice": 399,
+    "variationParentAsin": "B0HY7PRSBF"
   },
   {
     "asin": "B0HF1XVGF6",
@@ -216,7 +231,7 @@
     "sku": "FX-109Q-QW55",
     "name": "HIPNO-SPARK Lemongrass Scented Soy Wax Candle, 300 ml Glass Jar with Green Flower Top, Home Fragrance, Decor and Gifting",
     "description": "Refresh your living space with the HIPNO-SPARK Lemongrass scented candle. This 300 ml soy wax candle comes in a clear glass jar with a green flower-shaped wax top and a matching wax base. The fresh lemongrass fragrance complements daily home ambience, reading time and quiet evenings. Its floral appearance makes a stylish decorative accent on suitable tables, shelves and bedside surfaces. It is also a thoughtful gift for fragrance lovers and special occasions. Always burn safely on a stable, heat-resistant surface.",
-    "price": 399,
+    "price": 420,
     "quantity": "500",
     "status": "Active",
     "fulfillmentChannel": "DEFAULT",
@@ -228,14 +243,19 @@
       "/Product6/image_6356404a.jpg",
       "/Product6/image_8c604f92.jpg",
       "/Product6/image_8cabdbbd.jpg"
-    ]
+    ],
+    "capacityMl": 300,
+    "mrp": 1150,
+    "businessMrp": 999,
+    "businessPrice": 399,
+    "variationParentAsin": "B0HY7PRSBF"
   },
   {
     "asin": "B0HG76X57Z",
     "sku": "FY300MLCY",
     "name": "HIPNO-SPARK Ylang Scented Candle, 300 ml Glass Jar with Sunflower-Inspired Wax Design, Decorative Home Fragrance and Gifting",
     "description": "Brighten your home with the HIPNO-SPARK Ylang scented candle in a 300 ml glass jar. Its sunflower-inspired yellow decorative wax design adds a cheerful detail to coffee tables, shelves and living spaces. The ylang fragrance enhances the ambience during quiet evenings and special occasions, making this jar candle a charming gifting choice. Burn on a stable, heat-resistant surface away from children, pets and flammable items. Never leave a burning candle unattended.",
-    "price": 399,
+    "price": 420,
     "quantity": "10",
     "status": "Active",
     "fulfillmentChannel": "DEFAULT",
@@ -247,14 +267,18 @@
       "/product7/image_aafedd5a.jpg",
       "/product7/image_b9d3da96.jpg",
       "/product7/image_e6fbb7d1.jpg"
-    ]
+    ],
+    "capacityMl": 300,
+    "mrp": 1150,
+    "businessMrp": 999,
+    "businessPrice": 399
   },
   {
     "asin": "B0HX8JJKZ6",
     "sku": "GI-HASD-NG3A",
     "name": "HIPNO-SPARK Atlantic Ice Scented Candle, Soy and Gel Wax in Glass Jar, Blue Ice-Inspired Home Fragrance and Decorative Candle",
     "description": "Experience the cool-inspired Atlantic Ice fragrance with this HIPNO-SPARK decorative candle. The combination of soy and gel wax creates an eye-catching blue and cream layered design with ice-inspired detailing. Its clear glass jar makes a distinctive accent for living rooms, bedrooms, shelves and coffee tables. Enjoy it during everyday quiet moments or give it as a thoughtful home fragrance gift. This is a decorative candle, not food or drink. Burn safely on a stable heat-resistant surface and never leave a flame unattended.",
-    "price": 419,
+    "price": 420,
     "quantity": "10",
     "status": "Active",
     "fulfillmentChannel": "DEFAULT",
@@ -266,7 +290,12 @@
       "/product9/image_7b94fd71.jpg",
       "/product9/iceberg-home-decor-atlantic-iceberg-fragrance-candle-1-hs-original-imahtmakj2ggjvph.jpeg",
       "/product9/iceberg-home-decor-atlantic-iceberg-fragrance-candle-1-hs-original-imahtmamyqptnmyd.jpeg"
-    ]
+    ],
+    "capacityMl": 300,
+    "mrp": 1150,
+    "businessMrp": 999,
+    "businessPrice": 399,
+    "variationParentAsin": "B0HY7PRSBF"
   },
   {
     "asin": "B0HFJ9FH39",
@@ -287,7 +316,7 @@
     "sku": "GM-IPA8-VSTH",
     "name": "HIPNO-SPARK Fresh Oud Scented Soy Wax Candle in Glass Jar, Handmade Floral Decorative Candle for Home Fragrance and Gifting",
     "description": "Bring the distinctive oud-inspired aroma and floral elegance of HIPNO-SPARK into your indoor spaces. This Fresh Oud scented soy wax candle features an attractive pink flower-shaped wax top in a clear glass jar. Its decorative design complements coffee tables, bedside tables, shelves and other suitable interior displays. Enjoy the fragrance during quiet evenings or give the candle as a thoughtful gift for celebrations and housewarmings. Follow safe candle-burning practices on a stable, heat-resistant surface.",
-    "price": 399,
+    "price": 420,
     "quantity": "10",
     "status": "Active",
     "fulfillmentChannel": "DEFAULT",
@@ -299,7 +328,12 @@
       "/product1/713mmXHyunL._SL1254_.jpg",
       "/product1/image_73d2b0d0.jpg",
       "/product1/image_afa2eb50.jpg"
-    ]
+    ],
+    "capacityMl": 300,
+    "mrp": 1150,
+    "businessMrp": 999,
+    "businessPrice": 399,
+    "variationParentAsin": "B0HY7PRSBF"
   },
   {
     "asin": "B0HL3H118Z",
@@ -358,7 +392,7 @@
     "sku": "HQ-8D5A-9J3W",
     "name": "HIPNO-SPARK Orange Zest Scented Soy Wax Candle, 300 ml Glass Jar with Decorative Orange Flower, Home Decor and Gifting",
     "description": "Bring a refreshing orange-inspired fragrance and a decorative floral accent to your home with this HIPNO-SPARK Orange Zest scented candle. The 300 ml glass jar contains soy wax and features a bright orange flower-shaped wax decoration above a creamy base. Its attractive presentation suits tables, shelves and indoor decorative displays, while the orange fragrance complements everyday ambience and special occasions. A thoughtful gift for fragrance lovers, birthdays, festivals and housewarmings. Burn safely on a stable, heat-resistant surface.",
-    "price": 399,
+    "price": 420,
     "quantity": "9",
     "status": "Active",
     "fulfillmentChannel": "DEFAULT",
@@ -370,14 +404,19 @@
       "/Product3/image_8b7f712e.jpg",
       "/Product3/cimage_aaa64426.jpg",
       "/Product3/cimage_fb029c9c.jpg"
-    ]
+    ],
+    "capacityMl": 300,
+    "mrp": 1150,
+    "businessMrp": 999,
+    "businessPrice": 399,
+    "variationParentAsin": "B0HY7PRSBF"
   },
   {
     "asin": "B0HTQF2NMD",
     "sku": "IH-7X35-VTAA",
     "name": "HIPNO-SPARK Jasmine Scented Soy Wax Candle in Glass Jar, Handmade White Lotus Flower Decorative Candle for Home Decor and Gifting",
     "description": "Enjoy the floral aroma of jasmine with this HIPNO-SPARK handmade soy wax candle. Its white lotus-inspired wax design sits inside an elegant clear glass jar, offering both decorative charm and fragrance. Display it on coffee tables, shelves or bedside tables, or enjoy its scent during reading time and quiet evenings. The graceful floral presentation makes it a thoughtful gift for birthdays, festivals and housewarmings. Use only on a stable, heat-resistant surface and never leave a burning candle unattended.",
-    "price": 399,
+    "price": 420,
     "quantity": "10",
     "status": "Active",
     "fulfillmentChannel": "DEFAULT",
@@ -389,14 +428,19 @@
       "/Product5/Jasmine Glow Luxury Candle Advertisement.png",
       "/Product5/image_82d2e440.jpg",
       "/Product5/image_cac0eae0.jpg"
-    ]
+    ],
+    "capacityMl": 300,
+    "mrp": 1150,
+    "businessMrp": 999,
+    "businessPrice": 399,
+    "variationParentAsin": "B0HY7PRSBF"
   },
   {
     "asin": "B0HPBF26T2",
     "sku": "IT-A81T-1YU0",
     "name": "HIPNO-SPARK Ylang Ylang Scented Candle, 300 ml Glass Jar with Yellow Flower Wax Design, Decorative Home Fragrance and Gifting",
     "description": "Add a bright floral accent to indoor spaces with the HIPNO-SPARK Ylang Ylang scented candle. The 300 ml clear glass jar showcases a yellow candle with a distinctive flower-shaped wax top. Its ylang ylang aroma complements quiet evenings, decorative displays and special celebrations, making it a pleasant home fragrance gift. Burn on a stable, heat-resistant surface away from children, pets and flammable items. Never leave a burning candle unattended.",
-    "price": 399,
+    "price": 420,
     "quantity": "10",
     "status": "Active",
     "fulfillmentChannel": "DEFAULT",
@@ -408,14 +452,19 @@
       "/product7/image_aafedd5a.jpg",
       "/product7/image_b9d3da96.jpg",
       "/product7/image_e6fbb7d1.jpg"
-    ]
+    ],
+    "capacityMl": 300,
+    "mrp": 1150,
+    "businessMrp": 999,
+    "businessPrice": 399,
+    "variationParentAsin": "B0HY7PRSBF"
   },
   {
     "asin": "B0HW6DJF6R",
     "sku": "Iceberg-300ML",
     "name": "HIPNO-SPARK Ice-Berg Scented Soy and Gel Wax Candle in Glass Jar, Blue Ice-Inspired Decorative Home Fragrance and Gifting",
     "description": "Bring a cool-inspired aroma and distinctive blue wax styling to your home with the HIPNO-SPARK Ice-Berg scented candle. Its combination of soy wax and gel wax, clear glass jar and ice-inspired decorative design make it a striking accent for modern interiors. Enjoy during quiet indoor moments or give as a creative fragrance gift. Decorative candle only, not food or drink. Burn on a stable, heat-resistant surface away from children, pets and flammable items. Never leave a burning candle unattended.",
-    "price": 399,
+    "price": 420,
     "quantity": "50",
     "status": "Active",
     "fulfillmentChannel": "DEFAULT",
@@ -427,7 +476,12 @@
       "/product9/image_7b94fd71.jpg",
       "/product9/iceberg-home-decor-atlantic-iceberg-fragrance-candle-1-hs-original-imahtmakj2ggjvph.jpeg",
       "/product9/iceberg-home-decor-atlantic-iceberg-fragrance-candle-1-hs-original-imahtmamyqptnmyd.jpeg"
-    ]
+    ],
+    "capacityMl": 300,
+    "mrp": 1150,
+    "businessMrp": 999,
+    "businessPrice": 399,
+    "variationParentAsin": "B0HY7PRSBF"
   },
   {
     "asin": "B0HFJTBB74",
@@ -505,7 +559,7 @@
     "sku": "M8-YV85-ZY2Q",
     "name": "HIPNO-SPARK Atlantic Ice Scented Candle, Soy and Gel Wax in Glass Jar, Blue Ice-Inspired Home Fragrance and Decorative Candle",
     "description": "Experience the cool-inspired Atlantic Ice fragrance with this HIPNO-SPARK decorative candle. The combination of soy and gel wax creates an eye-catching blue and cream layered design with ice-inspired detailing. Its clear glass jar makes a distinctive accent for living rooms, bedrooms, shelves and coffee tables. Enjoy it during everyday quiet moments or give it as a thoughtful home fragrance gift. This is a decorative candle, not food or drink. Burn safely on a stable heat-resistant surface and never leave a flame unattended.",
-    "price": 419,
+    "price": 420,
     "quantity": "10",
     "status": "Active",
     "fulfillmentChannel": "DEFAULT",
@@ -517,7 +571,11 @@
       "/product9/image_7b94fd71.jpg",
       "/product9/iceberg-home-decor-atlantic-iceberg-fragrance-candle-1-hs-original-imahtmakj2ggjvph.jpeg",
       "/product9/iceberg-home-decor-atlantic-iceberg-fragrance-candle-1-hs-original-imahtmamyqptnmyd.jpeg"
-    ]
+    ],
+    "capacityMl": 300,
+    "mrp": 1150,
+    "businessMrp": 999,
+    "businessPrice": 399
   },
   {
     "asin": "B0HDZ7SC56",
@@ -538,7 +596,7 @@
     "sku": "P1-IIM1-HHNF",
     "name": "HIPNO-SPARK Lavender Scented Candle in Glass Jar, Purple Floral Wax Design, Decorative Home Fragrance Candle for Decor and Gifting",
     "description": "Add a soft floral fragrance to your indoor surroundings with this HIPNO-SPARK Lavender scented candle. Presented in a clear glass jar with a purple floral wax decoration, it combines an attractive appearance with an inviting lavender aroma. Display it on a bedside table, shelf or coffee table, or enjoy its candlelight during reading time and quiet evenings. Its floral presentation makes it a thoughtful gift for birthdays, housewarmings, festivals and special occasions. Always burn on a stable, heat-resistant surface away from drafts and flammable materials.",
-    "price": 399,
+    "price": 420,
     "quantity": "50",
     "status": "Active",
     "fulfillmentChannel": "DEFAULT",
@@ -550,7 +608,12 @@
       "/product11/image_caf23a82.jpg",
       "/product11/lavender-home-decor-aromatic-lavender-scented-candle-1-lfpc300ml-original-imaht9u5ehbajghv.jpeg",
       "/product11/lavender-home-decor-aromatic-lavender-scented-candle-1-lfpc300ml-original-imaht9u5t74k7zhx.jpeg"
-    ]
+    ],
+    "capacityMl": 300,
+    "mrp": 1150,
+    "businessMrp": 999,
+    "businessPrice": 399,
+    "variationParentAsin": "B0HY7PRSBF"
   },
   {
     "asin": "B0HLW2J88J",
@@ -660,7 +723,7 @@
     "sku": "T5-07O4-T5AR",
     "name": "HIPNO-SPARK Rose Scented Candle, 300 ml Glass Jar with Pink Floral Wax Top, Decorative Home Fragrance Candle for Gifting",
     "description": "Bring a delicate rose fragrance and an elegant floral accent to your indoor spaces with this HIPNO-SPARK Rose scented candle. The 300 ml clear glass jar showcases a cream-coloured wax base and decorative pink flower-shaped top. Its pleasant floral aroma complements quiet evenings, dinner settings and special occasions. Display it on a suitable tabletop or shelf, or give it as a thoughtful gift for birthdays, anniversaries, festivals and housewarmings. Always follow safe candle-burning practices on a stable, heat-resistant surface.",
-    "price": 399,
+    "price": 420,
     "quantity": "10",
     "status": "Active",
     "fulfillmentChannel": "DEFAULT",
@@ -672,7 +735,12 @@
       "/product12/image_52c1dc3a.jpg",
       "/product12/rose-home-decor-rose-fragrance-premium-scented-soy-wax-candle-1-original-imaht9vtswujhgsy.jpeg",
       "/product12/rose-home-decor-rose-fragrance-premium-scented-soy-wax-candle-1-original-imaht9vtycrxhggm.jpeg"
-    ]
+    ],
+    "capacityMl": 300,
+    "mrp": 1150,
+    "businessMrp": 999,
+    "businessPrice": 399,
+    "variationParentAsin": "B0HY7PRSBF"
   },
   {
     "asin": "B0HTTF5JQR",
@@ -735,7 +803,7 @@
     "sku": "YQ-S5T0-2PSL",
     "name": "HIPNO-SPARK Jasmine Scented Soy Wax Candle in Glass Jar, Handmade White Lotus Flower Decorative Candle for Home Decor and Gifting",
     "description": "Enjoy the floral aroma of jasmine with this HIPNO-SPARK handmade soy wax candle. Its white lotus-inspired wax design sits inside an elegant clear glass jar, offering both decorative charm and fragrance. Display it on coffee tables, shelves or bedside tables, or enjoy its scent during reading time and quiet evenings. The graceful floral presentation makes it a thoughtful gift for birthdays, festivals and housewarmings. Use only on a stable, heat-resistant surface and never leave a burning candle unattended.",
-    "price": 399,
+    "price": 420,
     "quantity": "10",
     "status": "Active",
     "fulfillmentChannel": "DEFAULT",
@@ -747,7 +815,11 @@
       "/Product5/Jasmine Glow Luxury Candle Advertisement.png",
       "/Product5/image_82d2e440.jpg",
       "/Product5/image_cac0eae0.jpg"
-    ]
+    ],
+    "capacityMl": 300,
+    "mrp": 1150,
+    "businessMrp": 999,
+    "businessPrice": 399
   },
   {
     "asin": "B0HLW2G2DL",

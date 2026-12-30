@@ -17,16 +17,20 @@ interface Product {
   description: string;
   features: string[];
   wax: string;
-  weight: string;
+  weight?: string;
+  capacityMl: number;
   mrp: number;
   price: number;
+  businessMrp: number;
+  businessPrice: number;
+  asin?: string;
   images: string[];
 }
 
 const products: Product[] = [
   {
     id: 1,
-    name: "Fresh Oudh",
+    name: "Fresh Oud",
     subtitle: "Royal Woody & Floral Soy Candle",
     description:
       "Rich, warm woody oudh notes paired with a handcrafted floral bloom for a royal ambiance.",
@@ -37,8 +41,12 @@ const products: Product[] = [
     ],
     wax: "100% Soya Wax",
     weight: "472g",
+    capacityMl: 300,
     mrp: 1150,
-    price: 450,
+    price: 420,
+    businessMrp: 999,
+    businessPrice: 399,
+    asin: "B0HTQ4CZMM",
     images: [
       "/product1/71-svu938AL._SL1448_.jpg",
       "/product1/713mmXHyunL._SL1254_.jpg",
@@ -59,8 +67,11 @@ const products: Product[] = [
     ],
     wax: "100% Soya Wax",
     weight: "452g",
+    capacityMl: 300,
     mrp: 1150,
-    price: 450,
+    price: 420,
+    businessMrp: 999,
+    businessPrice: 399,
     images: [
       "/product2/image_60e66252.jpg",
       "/product2/image_762b8de1.jpg",
@@ -70,7 +81,7 @@ const products: Product[] = [
   },
   {
     id: 3,
-    name: "Orange",
+    name: "Orange Zest",
     subtitle: "Zesty Citrus & Uplifting Candle",
     description:
       "Bursting with sweet orange zest to refresh your mood and energize your workspace.",
@@ -81,8 +92,12 @@ const products: Product[] = [
     ],
     wax: "100% Soya Wax",
     weight: "472g",
+    capacityMl: 300,
     mrp: 1150,
-    price: 450,
+    price: 420,
+    businessMrp: 999,
+    businessPrice: 399,
+    asin: "B0HPG1ZW9W",
     images: [
       "/Product3/image_SL1024_.jpg",
       "/Product3/image_8b7f712e.jpg",
@@ -103,13 +118,16 @@ const products: Product[] = [
     ],
     wax: "Soya Wax and Gel Wax",
     weight: "495g",
+    capacityMl: 300,
     mrp: 1150,
-    price: 450,
+    price: 420,
+    businessMrp: 999,
+    businessPrice: 399,
+    asin: "B0HX8CP23S",
     images: [
       "/Product4/image_1545b2c8.jpg",
       "/Product4/image_7cefb797.jpg",
       "/Product4/image_80e524a7.jpg",
-      "/Product4/image_cf6bd65c.jpg",
     ],
   },
   {
@@ -125,8 +143,12 @@ const products: Product[] = [
     ],
     wax: "100% Soya Wax",
     weight: "362g",
-    mrp: 950,
-    price: 399,
+    capacityMl: 300,
+    mrp: 1150,
+    price: 420,
+    businessMrp: 999,
+    businessPrice: 399,
+    asin: "B0HTQF2NMD",
     images: [
       "/Product5/Ivory Flower Candle on Marble Coaster.png",
       "/Product5/Jasmine Glow Luxury Candle Advertisement.png",
@@ -147,8 +169,12 @@ const products: Product[] = [
     ],
     wax: "100% Soya Wax",
     weight: "472g",
+    capacityMl: 300,
     mrp: 1150,
-    price: 450,
+    price: 420,
+    businessMrp: 999,
+    businessPrice: 399,
+    asin: "B0HV3NLV12",
     images: [
       "/Product6/image_2dc65687.jpg",
       "/Product6/image_6356404a.jpg",
@@ -169,8 +195,12 @@ const products: Product[] = [
     ],
     wax: "100% Soya Wax",
     weight: "452g",
+    capacityMl: 300,
     mrp: 1150,
-    price: 450,
+    price: 420,
+    businessMrp: 999,
+    businessPrice: 399,
+    asin: "B0HPBF26T2",
     images: [
       "/product7/image_14aff99e.jpg",
       "/product7/image_aafedd5a.jpg",
@@ -191,8 +221,12 @@ const products: Product[] = [
     ],
     wax: "Soya Wax & Gel Wax",
     weight: "510g",
-    mrp: 1450,
-    price: 550,
+    capacityMl: 300,
+    mrp: 1150,
+    price: 420,
+    businessMrp: 999,
+    businessPrice: 399,
+    asin: "B0HPFXT3P4",
     images: [
       "/product8/image_coffee_topbottom.jpg",
       "/product8/image_abb6c3dd.jpg",
@@ -202,7 +236,7 @@ const products: Product[] = [
   },
   {
     id: 9,
-    name: "Ice Berg",
+    name: "Ice-Berg",
     subtitle: "Crystal Cool Aquatic Gel & Soy Candle",
     description:
       "Crisp glacial breeze meets crystal-clear gel and creamy soy wax for cool freshness.",
@@ -213,8 +247,12 @@ const products: Product[] = [
     ],
     wax: "Soya Wax & Gel Wax",
     weight: "510g",
-    mrp: 1450,
-    price: 550,
+    capacityMl: 300,
+    mrp: 1150,
+    price: 420,
+    businessMrp: 999,
+    businessPrice: 399,
+    asin: "B0HW6DJF6R",
     images: [
       "/product9/image_2fa4184a.jpg",
       "/product9/image_7b94fd71.jpg",
@@ -235,8 +273,12 @@ const products: Product[] = [
     ],
     wax: "Soya Wax with Ocean Pearls",
     weight: "510g",
-    mrp: 1450,
-    price: 550,
+    capacityMl: 300,
+    mrp: 1150,
+    price: 420,
+    businessMrp: 999,
+    businessPrice: 399,
+    asin: "B0HTTCGP3M",
     images: [
       "/product10/image_7e43c17b.jpg",
       "/product10/image_8db21a33.jpg",
@@ -257,8 +299,12 @@ const products: Product[] = [
     ],
     wax: "100% Soya Wax",
     weight: "472g",
+    capacityMl: 300,
     mrp: 1150,
-    price: 450,
+    price: 420,
+    businessMrp: 999,
+    businessPrice: 399,
+    asin: "B0HFJ3G4FH",
     images: [
       "/product11/image_9426f158.jpg",
       "/product11/image_caf23a82.jpg",
@@ -279,8 +325,12 @@ const products: Product[] = [
     ],
     wax: "100% Soya Wax",
     weight: "472g",
+    capacityMl: 300,
     mrp: 1150,
-    price: 450,
+    price: 420,
+    businessMrp: 999,
+    businessPrice: 399,
+    asin: "B0HFJCC4W1",
     images: [
       "/product12/image_2bc05f0a.jpg",
       "/product12/image_52c1dc3a.jpg",
@@ -288,13 +338,80 @@ const products: Product[] = [
       "/product12/rose-home-decor-rose-fragrance-premium-scented-soy-wax-candle-1-original-imaht9vtycrxhggm.jpeg",
     ],
   },
+  {
+    "id": 13,
+    "name": "Atlantic Ice",
+    "subtitle": "Blue Ice-Inspired Soy & Gel Candle",
+    "description": "A blue ice-inspired decorative candle with a crisp, refreshing Atlantic Ice fragrance.",
+    "features": [
+      "Soy & Gel Wax",
+      "Blue Ice-Inspired Glass Jar",
+      "Decorative Home Fragrance"
+    ],
+    "wax": "Soya Wax & Gel Wax",
+    "capacityMl": 300,
+    "mrp": 1150,
+    "price": 420,
+    "businessMrp": 999,
+    "businessPrice": 399,
+    "asin": "B0HX8JJKZ6",
+    "images": [
+      "/product9/image_2fa4184a.jpg",
+      "/product9/image_7b94fd71.jpg",
+      "/product9/iceberg-home-decor-atlantic-iceberg-fragrance-candle-1-hs-original-imahtmakj2ggjvph.jpeg",
+      "/product9/iceberg-home-decor-atlantic-iceberg-fragrance-candle-1-hs-original-imahtmamyqptnmyd.jpeg"
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Ylang Sunflower",
+    "subtitle": "Sunflower-Inspired Floral Jar Candle",
+    "description": "A Ylang scented glass jar candle with a sunflower-inspired wax design for home decor and gifting.",
+    "features": [
+      "Sunflower-Inspired Wax Design",
+      "Ylang Fragrance",
+      "Decorative Glass Jar"
+    ],
+    "wax": "Soya Wax",
+    "capacityMl": 300,
+    "mrp": 1150,
+    "price": 420,
+    "businessMrp": 999,
+    "businessPrice": 399,
+    "asin": "B0HG76X57Z",
+    "images": [
+      "/product7/image_14aff99e.jpg",
+      "/product7/image_aafedd5a.jpg",
+      "/product7/image_b9d3da96.jpg",
+      "/product7/image_e6fbb7d1.jpg"
+    ]
+  },
 ];
 
 function ProductCard({ product }: { product: Product }) {
   const [activeImg, setActiveImg] = useState(product.images[0]);
   const discount = Math.round(((product.mrp - product.price) / product.mrp) * 100);
 
-  const orderMessage = `Hello HIPNO-SPARK!\n\nI want to order:\nProduct: ${product.name}\nWeight: ${product.weight}\nWax: ${product.wax}\nPrice: ₹${product.price}\nDelivery City: \n\nPlease share availability and delivery details.`;
+  const orderMessage = [
+    "Hello HIPNO-SPARK!",
+    "",
+    "I want to order:",
+    `Product: ${product.name}`,
+    `Size: ${product.capacityMl} ML`,
+    ...(product.weight ? [`Weight: ${product.weight}`] : []),
+    `Wax: ${product.wax}`,
+    `Price: ₹${product.price}`,
+    "Delivery City:",
+    "",
+    "Please share availability and delivery details.",
+  ].join("\n");
+  const businessMessage = [
+    "Hello HIPNO-SPARK!",
+    "I am interested in a business order:",
+    `${product.name} — ${product.capacityMl} ML`,
+    `Business price: ₹${product.businessPrice} per candle`,
+    "Please confirm business order eligibility, quantity and delivery.",
+  ].join("\n");
 
   return (
     <article className="bg-[#121212] border border-[#D4AF37]/30 rounded-2xl overflow-hidden flex flex-col hover:border-[#D4AF37] transition-all duration-300 shadow-xl shadow-black/40">
@@ -309,7 +426,7 @@ function ProductCard({ product }: { product: Product }) {
           {discount}% OFF
         </span>
         <span className="absolute bottom-3 right-3 bg-black/80 text-[#F3E5AB] text-xs font-semibold px-3 py-1 rounded-full border border-[#D4AF37]/30">
-          {product.weight}
+          {product.capacityMl} ML
         </span>
       </div>
 
@@ -328,3 +445,172 @@ function ProductCard({ product }: { product: Product }) {
           >
             <img
               src={img}
+              alt={`${product.name} view ${idx + 1}`}
+              className="w-full h-full object-cover"
+              loading="lazy"
+            />
+          </button>
+        ))}
+      </div>
+
+      <div className="p-5 text-left flex flex-col flex-1">
+        <h3 className="text-xl font-bold text-[#F3E5AB]">{product.name}</h3>
+        <p className="text-xs text-[#D4AF37] uppercase tracking-wider mt-1">
+          {product.subtitle}
+        </p>
+        <p className="mt-3 text-sm text-gray-300 leading-relaxed">
+          {product.description}
+        </p>
+
+        <ul className="mt-4 space-y-2">
+          {product.features.map((feature) => (
+            <li key={feature} className="text-xs text-gray-300 flex gap-2">
+              <span className="text-[#D4AF37]">✦</span>
+              {feature}
+            </li>
+          ))}
+        </ul>
+
+        <p className="mt-4 text-sm text-gray-400">{product.wax}{product.weight ? ` · ${product.weight}` : ""}</p>
+
+        <div className="flex items-center gap-3 mt-3 flex-wrap">
+          <span className="text-2xl font-bold text-[#F3E5AB]">
+            ₹{product.price}
+          </span>
+          <span className="text-sm text-gray-500 line-through">
+            ₹{product.mrp}
+          </span>
+          <span className="text-xs text-green-400 font-semibold">
+            Save {discount}%
+          </span>
+        </div>
+
+        <div className="mt-4 rounded-lg border border-[#D4AF37]/25 bg-black/25 px-3 py-3">
+          <p className="text-xs text-[#D4AF37]">Business price</p>
+          <div className="mt-1 flex items-center gap-2">
+            <span className="text-lg font-semibold text-[#F3E5AB]">₹{product.businessPrice}</span>
+            <span className="text-xs text-gray-400 line-through">₹{product.businessMrp}</span>
+            <span className="text-xs text-gray-400">Business MRP</span>
+          </div>
+        </div>
+        <div className="mt-auto pt-4 space-y-2">
+          <a href={whatsappLink(orderMessage)} target="_blank" rel="noopener noreferrer" className="block w-full text-center bg-[#D4AF37] text-black font-bold py-3 rounded-xl hover:bg-[#F3E5AB] transition">
+            Order on WhatsApp
+          </a>
+          <a href={whatsappLink(businessMessage)} target="_blank" rel="noopener noreferrer" className="block w-full rounded-xl border border-[#D4AF37]/40 py-2.5 text-center text-sm font-semibold text-[#F3E5AB] hover:border-[#D4AF37]">
+            Business enquiry
+          </a>
+          {product.asin && (
+            <a href={`https://www.amazon.in/dp/${product.asin}`} target="_blank" rel="noopener noreferrer" className="block w-full rounded-xl border border-white/15 py-2.5 text-center text-sm text-gray-200 hover:border-[#D4AF37] hover:text-[#F3E5AB]">
+              View on Amazon
+            </a>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+export default function Home() {
+  const corporateMessage =
+    "Hello HIPNO-SPARK! I am interested in corporate gifting, bulk candle orders and customised branding. Please share your catalogue and quotation.";
+
+  return (
+    <main className="min-h-screen bg-[#080808] text-white">
+      <Navbar />
+
+      <section className="relative py-20 sm:py-28 px-5 text-center overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-[#D4AF37]/10 via-transparent to-transparent pointer-events-none" />
+        <div className="relative max-w-4xl mx-auto">
+          <p className="text-[#D4AF37] tracking-[0.35em] text-xs sm:text-sm uppercase mb-5">
+            Luxury Home Fragrance Collection
+          </p>
+          <h1 className="text-4xl sm:text-6xl font-serif font-bold text-[#F3E5AB] leading-tight">
+            HIPNO-SPARK
+          </h1>
+          <p className="text-xl sm:text-2xl text-white mt-4 font-light">
+            Ignite Your Impact
+          </p>
+          <p className="max-w-2xl mx-auto text-gray-400 mt-6 leading-relaxed">
+            Discover handcrafted scented candles created to bring warmth,
+            elegance and beautiful fragrance into your spaces.
+          </p>
+          <a
+            href="#collection"
+            className="inline-block mt-9 px-8 py-3 bg-[#D4AF37] text-black font-bold rounded-full hover:bg-[#F3E5AB] transition"
+          >
+            Explore Collection
+          </a>
+        </div>
+      </section>
+
+      <section id="collection" className="max-w-7xl mx-auto px-5 py-12 scroll-mt-20">
+        <div className="text-center mb-12">
+          <p className="text-[#D4AF37] text-xs tracking-[0.3em] uppercase">
+            Discover Your Signature Fragrance
+          </p>
+          <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#F3E5AB] mt-3">
+            300 ML Candle Collection
+          </h2>
+          <p className="text-gray-400 text-sm mt-4">
+            Explore our 300 ML handcrafted scented candles. Retail price ₹420; eligible business orders ₹399.
+          </p>
+          <a href="/amazon-catalogue#300ml" className="inline-block mt-4 text-sm text-[#E8D18A] underline underline-offset-4">Browse the Amazon catalogue</a>
+          <div className="w-20 h-0.5 bg-[#D4AF37] mx-auto mt-5" />
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-7">
+          {products.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      </section>
+
+      <section className="py-16 px-5 bg-[#111111] border-y border-[#D4AF37]/20 text-center">
+        <p className="text-[#D4AF37] text-xs tracking-[0.3em] uppercase">
+          Corporate & Bulk Orders
+        </p>
+        <h2 className="text-3xl font-serif text-[#F3E5AB] mt-4">
+          Make Every Gift Memorable
+        </h2>
+        <p className="text-gray-400 max-w-2xl mx-auto mt-4">
+          Enquire about corporate gifting, bulk candle orders and customised
+          branding for your business.
+        </p>
+        <a
+          href={whatsappLink(corporateMessage)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-block mt-7 px-8 py-3 bg-[#D4AF37] text-black font-bold rounded-full hover:bg-[#F3E5AB] transition"
+        >
+          Corporate Enquiry on WhatsApp
+        </a>
+      </section>
+
+      <Contact />
+
+      <footer className="bg-black border-t border-[#D4AF37]/20 py-8 px-5 text-center">
+        <h3 className="text-xl font-serif font-bold text-[#F3E5AB]">
+          HIPNO-SPARK
+        </h3>
+        <p className="text-[#D4AF37] text-xs tracking-widest mt-2">
+          IGNITE YOUR IMPACT
+        </p>
+        <p className="text-gray-500 text-xs mt-5">
+          Dehradun, Uttarakhand, India
+        </p>
+        <a
+          href={`https://wa.me/${WHATSAPP_NUMBER}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-gray-300 text-sm mt-3 inline-block hover:text-[#D4AF37]"
+        >
+          WhatsApp: +91 85350 35135
+        </a>
+        <p className="text-gray-600 text-xs mt-5">
+          © {new Date().getFullYear()} HIPNO-SPARK. All rights reserved.
+        </p>
+      </footer>
+    </main>
+  );
+}
