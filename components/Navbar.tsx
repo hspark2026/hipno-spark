@@ -1,13 +1,12 @@
 export default function Navbar() {
   return (
-    <nav className="flex w-full min-w-0 flex-col items-center justify-between gap-3 px-3 py-4 shadow-md sm:flex-row sm:px-6">
-      <a href="/" className="whitespace-nowrap text-xl font-bold text-[#F3E5AB]">HIPNO-SPARK</a>
-      <div className="flex min-w-0 flex-wrap justify-center gap-x-5 gap-y-2 text-sm sm:text-base">
-        <a href="/">Home</a>
-        <a href="/amazon-catalogue">Shop</a>
-        <a href="/#about">About</a>
-        <a href="/#contact">Contact</a>
-      </div>
-    </nav>
+    <header className="site-header">
+      <div className="announcement">Buy 2 or more of the same 300 ML fragrance &amp; enjoy up to 10% off <a href="/#collection">Shop offer →</a></div>
+      <nav className="site-nav content-width" aria-label="Main navigation">
+        <a href="/" className="brand-wordmark" aria-label="HIPNO-SPARK home">HIPNO-SPARK<span>HANDCRAFTED CANDLES</span></a>
+        <div className="nav-links"><a href="/#collection">Collection</a><a href="/#about">Our story</a><a href="/#gifting">Gifting</a><a href="/amazon-catalogue">Catalogue</a></div>
+        <a className="nav-contact" href="/#contact">Contact <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
   );
 }

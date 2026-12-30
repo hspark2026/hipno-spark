@@ -1,8 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Navbar from "../components/Navbar";
-import Contact from "../components/Contact";
 import PromotionOrder from "../components/PromotionOrder";
 
 const WHATSAPP_NUMBER = "918535035135";
@@ -404,10 +403,58 @@ const products: Product[] = [
   },
 ];
 
-function ProductCard({ product }: { product: Product }) {
-  const [activeImg, setActiveImg] = useState(product.images[0]);
-  const discount = Math.round(((product.mrp - product.price) / product.mrp) * 100);
+type ScentFamily = "All fragrances" | "Floral" | "Fresh & citrus" | "Warm & gourmand";
+const families: ScentFamily[] = ["All fragrances", "Floral", "Fresh & citrus", "Warm & gourmand"];
 
+function familyFor(product: Product): Exclude<ScentFamily, "All fragrances"> {
+  if ([1, 2, 8].includes(product.id)) return "Warm & gourmand";
+  if ([3, 4, 6, 9, 10, 13].includes(product.id)) return "Fresh & citrus";
+  return "Floral";
+}
+
+const rupees = (value: number) => `₹${value.toLocaleString("en-IN")}`;
+
+function Gallery({ product, compact = false }: { product: Product; compact?: boolean }) {
+  const [active, setActive] = useState(0);
+  return (
+    <div className={compact ? "product-gallery compact-gallery" : "product-gallery"}>
+      <div className="product-media">
+        <img src={product.images[active]} alt={`${product.name} ${active === 0 ? "front view" : "view " + (active + 1)}`} loading="lazy" />
+        <span className="image-count">{active + 1} / {product.images.length}</span>
+      </div>
+      <div className="gallery-thumbs" aria-label={`${product.name} image gallery`}>
+        {product.images.map((src, index) => (
+          <button key={src} type="button" aria-pressed={active === index} aria-label={`View ${product.name} ${index === 0 ? "front image" : "image " + (index + 1)}`} onClick={() => setActive(index)} className={active === index ? "gallery-thumb is-active" : "gallery-thumb"}>
+            <img src={src} alt="" loading="lazy" />
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function ProductCard({ product, onOpen }: { product: Product; onOpen: () => void }) {
+  return (
+    <article className="product-card">
+      <Gallery product={product} compact />
+      <div className="product-card-content">
+        <div className="product-meta"><span>{familyFor(product)}</span><span>{product.capacityMl} ML</span></div>
+        <h3><button type="button" onClick={onOpen}>{product.name}</button></h3>
+        <p className="product-note">{product.subtitle}</p>
+        <div className="card-price"><strong>{rupees(product.price)}</strong><s>{rupees(product.mrp)}</s></div>
+        <div className="card-benefits"><p className="offer-line">Buy 2+ &amp; save {product.promotionPercent}%</p><span>Business {rupees(product.businessPrice)}</span></div>
+        <button type="button" className="button button-outline card-action" onClick={onOpen}>View &amp; order <span aria-hidden="true">→</span></button>
+      </div>
+    </article>
+  );
+}
+
+function ProductDetail({ product, onClose }: { product: Product; onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const dialog = ref.current;
+    if (dialog && !dialog.open) dialog.showModal();
+  }, []);
   const businessMessage = [
     "Hello HIPNO-SPARK!",
     "I am interested in a business order:",
@@ -417,207 +464,85 @@ function ProductCard({ product }: { product: Product }) {
   ].join("\n");
 
   return (
-    <article className="min-w-0 bg-[#121212] border border-[#D4AF37]/30 rounded-2xl overflow-hidden flex flex-col hover:border-[#D4AF37] transition-all duration-300 shadow-xl shadow-black/40">
-      <div className="relative aspect-[4/5] w-full overflow-hidden bg-black">
-        <img
-          src={activeImg}
-          alt={product.name}
-          className="w-full h-full object-contain"
-          loading="lazy"
-        />
-        <span className="absolute top-3 left-3 bg-[#D4AF37] text-black text-xs font-bold px-3 py-1 rounded-full">
-          {discount}% OFF
-        </span>
-        <span className="absolute bottom-3 right-3 bg-black/80 text-[#F3E5AB] text-xs font-semibold px-3 py-1 rounded-full border border-[#D4AF37]/30">
-          {product.capacityMl} ML
-        </span>
-      </div>
-
-      <div className="flex gap-2 px-4 pt-4 justify-center flex-wrap">
-        {product.images.map((img, idx) => (
-          <button
-            key={img}
-            type="button"
-            onClick={() => setActiveImg(img)}
-            aria-label={idx === 0 ? `View ${product.name} front image` : `View ${product.name} image ${idx + 1}`}
-            aria-pressed={activeImg === img}
-            className={`w-12 h-12 rounded-lg overflow-hidden border-2 transition ${
-              activeImg === img
-                ? "border-[#D4AF37] scale-105"
-                : "border-transparent opacity-60 hover:opacity-100"
-            }`}
-          >
-            <img
-              src={img}
-              alt={`${product.name} view ${idx + 1}`}
-              className="w-full h-full object-contain bg-black"
-              loading="lazy"
-            />
-          </button>
-        ))}
-      </div>
-
-      <div className="p-5 text-left flex flex-col flex-1">
-        <h3 className="text-xl font-bold text-[#F3E5AB]">{product.name}</h3>
-        <p className="text-xs text-[#D4AF37] uppercase tracking-wider mt-1">
-          {product.subtitle}
-        </p>
-        <p className="mt-3 text-sm text-gray-300 leading-relaxed">
-          {product.description}
-        </p>
-
-        <ul className="mt-4 space-y-2">
-          {product.features.map((feature) => (
-            <li key={feature} className="text-xs text-gray-300 flex gap-2">
-              <span className="text-[#D4AF37]">✦</span>
-              {feature}
-            </li>
-          ))}
-        </ul>
-
-        <p className="mt-4 text-sm text-gray-400">{product.wax}{product.weight ? ` · ${product.weight}` : ""}</p>
-
-        <div className="flex items-center gap-3 mt-3 flex-wrap">
-          <span className="text-2xl font-bold text-[#F3E5AB]">
-            ₹{product.price}
-          </span>
-          <span className="text-sm text-gray-500 line-through">
-            ₹{product.mrp}
-          </span>
-          <span className="text-xs text-green-400 font-semibold">
-            Save {discount}%
-          </span>
-        </div>
-
-        <div className="mt-4 rounded-lg border border-[#D4AF37]/25 bg-black/25 px-3 py-3">
-          <p className="text-xs text-[#D4AF37]">Business price</p>
-          <div className="mt-1 flex items-center gap-2">
-            <span className="text-lg font-semibold text-[#F3E5AB]">₹{product.businessPrice}</span>
-            <span className="text-xs text-gray-400 line-through">₹{product.businessMrp}</span>
-            <span className="text-xs text-gray-400">Business MRP</span>
+    <dialog ref={ref} className="product-dialog" aria-label={`${product.name} product details`} onClose={onClose} onClick={(event) => { if (event.target === event.currentTarget) ref.current?.close(); }}>
+      <div className="detail-wrapper">
+        <button className="dialog-close" type="button" onClick={() => ref.current?.close()} aria-label="Close product details">×</button>
+        <div className="detail-photo"><Gallery product={product} /></div>
+        <div className="detail-info">
+          <p className="eyebrow">{familyFor(product)} / {product.capacityMl} ML</p>
+          <h2 className="display-heading detail-title">{product.name}</h2>
+          <p className="detail-subtitle">{product.subtitle}</p>
+          <div className="card-price detail-price"><strong>{rupees(product.price)}</strong><s>{rupees(product.mrp)}</s></div>
+          <p className="detail-description">{product.description}</p>
+          <dl className="detail-spec"><div><dt>Wax</dt><dd>{product.wax}</dd></div><div><dt>Capacity</dt><dd>{product.capacityMl} ML</dd></div>{product.weight && <div><dt>Weight</dt><dd>{product.weight}</dd></div>}</dl>
+          <PromotionOrder productName={product.name} price={product.price} promotionPercent={product.promotionPercent} details={[`Size: ${product.capacityMl} ML`, ...(product.weight ? [`Weight: ${product.weight}`] : []), `Wax: ${product.wax}`]} />
+          <div className="detail-business">
+            <div><p className="eyebrow">Business orders</p><p><strong>{rupees(product.businessPrice)}</strong> <s>{rupees(product.businessMrp)}</s></p></div>
+            <a href={whatsappLink(businessMessage)} target="_blank" rel="noopener noreferrer" className="text-link">Enquire <span aria-hidden="true">↗</span></a>
           </div>
-        </div>
-        <div className="mt-auto pt-4 space-y-2">
-          <PromotionOrder
-            productName={product.name}
-            price={product.price}
-            promotionPercent={product.promotionPercent}
-            details={[`Size: ${product.capacityMl} ML`, ...(product.weight ? [`Weight: ${product.weight}`] : []), `Wax: ${product.wax}`]}
-          />
-          <a href={whatsappLink(businessMessage)} target="_blank" rel="noopener noreferrer" className="block w-full rounded-xl border border-[#D4AF37]/40 py-2.5 text-center text-sm font-semibold text-[#F3E5AB] hover:border-[#D4AF37]">
-            Business enquiry
-          </a>
-          {product.asin && (
-            <a href={`https://www.amazon.in/dp/${product.asin}`} target="_blank" rel="noopener noreferrer" className="block w-full rounded-xl border border-white/15 py-2.5 text-center text-sm text-gray-200 hover:border-[#D4AF37] hover:text-[#F3E5AB]">
-              View on Amazon
-            </a>
-          )}
+          {product.asin && <a href={`https://www.amazon.in/dp/${product.asin}`} target="_blank" rel="noopener noreferrer" className="button button-outline full-width">View on Amazon <span aria-hidden="true">↗</span></a>}
+          <details className="care-details"><summary>Product features</summary><ul>{product.features.map(feature => <li key={feature}>{feature}</li>)}</ul></details>
+          <details className="care-details"><summary>Candle care &amp; delivery</summary><p>Burn on a stable, heat-resistant surface, away from children, pets and flammable materials. Never leave a burning candle unattended. Confirm delivery charges and availability when ordering.</p></details>
         </div>
       </div>
-    </article>
+    </dialog>
   );
 }
 
 export default function Home() {
-  const corporateMessage =
-    "Hello HIPNO-SPARK! I am interested in corporate gifting, bulk candle orders and customised branding. Please share your catalogue and quotation.";
+  const [family, setFamily] = useState<ScentFamily>("All fragrances");
+  const [search, setSearch] = useState("");
+  const [selected, setSelected] = useState<Product | null>(null);
+  const shown = products.filter(product => (family === "All fragrances" || familyFor(product) === family) && [product.name, product.subtitle, product.description].some(value => value.toLowerCase().includes(search.trim().toLowerCase())));
+  const lavender = products.find(product => product.id === 11)!;
+  const corporateMessage = "Hello HIPNO-SPARK! I am interested in corporate gifting, bulk candle orders and customised branding. Please share your catalogue and quotation.";
 
   return (
-    <main className="min-h-screen bg-[#080808] text-white">
+    <main className="storefront">
       <Navbar />
-
-      <section className="relative py-20 sm:py-28 px-5 text-center overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-[#D4AF37]/10 via-transparent to-transparent pointer-events-none" />
-        <div className="relative max-w-4xl mx-auto">
-          <p className="text-[#D4AF37] tracking-[0.35em] text-xs sm:text-sm uppercase mb-5">
-            Luxury Home Fragrance Collection
-          </p>
-          <h1 className="text-4xl sm:text-6xl font-serif font-bold text-[#F3E5AB] leading-tight">
-            HIPNO-SPARK
-          </h1>
-          <p className="text-xl sm:text-2xl text-white mt-4 font-light">
-            Ignite Your Impact
-          </p>
-          <p className="max-w-2xl mx-auto text-gray-400 mt-6 leading-relaxed">
-            Discover handcrafted scented candles created to bring warmth,
-            elegance and beautiful fragrance into your spaces.
-          </p>
-          <a
-            href="#collection"
-            className="inline-block mt-9 px-8 py-3 bg-[#D4AF37] text-black font-bold rounded-full hover:bg-[#F3E5AB] transition"
-          >
-            Explore Collection
-          </a>
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="hero-copy">
+          <p className="eyebrow">Handcrafted home fragrance · India</p>
+          <h1 className="display-heading" id="hero-title">Make the<br className="desktop-break" /> everyday <em>glow.</em></h1>
+          <p>Beautifully scented, hand-poured candles made for quiet moments, thoughtful gifts and the spaces you love.</p>
+          <div className="hero-actions"><a href="#collection" className="button button-primary">Shop the collection <span aria-hidden="true">→</span></a><a href="#about" className="text-link">Discover our story</a></div>
+          <div className="hero-price-note">300 ML collection <span>·</span> ₹420 per candle</div>
+        </div>
+        <div className="hero-visual">
+          <img src={lavender.images[0]} alt="HIPNO-SPARK Lavender flower candle glowing among lavender sprigs" fetchPriority="high" />
+          <button className="hero-caption" onClick={() => setSelected(lavender)} type="button"><span><small>Discover the scent</small><strong>Lavender</strong></span><span aria-hidden="true">↗</span></button>
         </div>
       </section>
-
-      <section id="collection" className="w-full max-w-7xl mx-auto px-3 sm:px-5 py-12 scroll-mt-20">
-        <div className="text-center mb-12">
-          <p className="text-[#D4AF37] text-xs tracking-[0.3em] uppercase">
-            Discover Your Signature Fragrance
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#F3E5AB] mt-3">
-            300 ML Candle Collection
-          </h2>
-          <p className="text-gray-400 text-sm mt-4">
-            Retail ₹420 per candle; eligible business orders ₹399. Website promotion: buy 2 or more of the same fragrance to unlock 2%, 5% or 10% off, depending on the fragrance.
-          </p>
-          <a href="/amazon-catalogue#300ml" className="inline-block mt-4 text-sm text-[#E8D18A] underline underline-offset-4">Browse the Amazon catalogue</a>
-          <div className="w-20 h-0.5 bg-[#D4AF37] mx-auto mt-5" />
-        </div>
-
-        <div className="grid min-w-0 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-7">
-          {products.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
+      <section className="brand-strip" aria-label="Our collection at a glance">
+        <div>Hand-poured candles</div><div>14 signature fragrances</div><div>Thoughtful gifting</div>
       </section>
-
-      <section className="py-16 px-5 bg-[#111111] border-y border-[#D4AF37]/20 text-center">
-        <p className="text-[#D4AF37] text-xs tracking-[0.3em] uppercase">
-          Corporate & Bulk Orders
-        </p>
-        <h2 className="text-3xl font-serif text-[#F3E5AB] mt-4">
-          Make Every Gift Memorable
-        </h2>
-        <p className="text-gray-400 max-w-2xl mx-auto mt-4">
-          Enquire about corporate gifting, bulk candle orders and customised
-          branding for your business.
-        </p>
-        <a
-          href={whatsappLink(corporateMessage)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-block mt-7 px-8 py-3 bg-[#D4AF37] text-black font-bold rounded-full hover:bg-[#F3E5AB] transition"
-        >
-          Corporate Enquiry on WhatsApp
-        </a>
+      <section className="collection-section content-width" id="collection">
+        <div className="section-intro"><div><p className="eyebrow">The 300 ML collection</p><h2 className="display-heading">Find your signature scent.</h2></div><p>From blooming florals to refreshing coastal notes and comforting café aromas. Choose a fragrance that feels like you.</p></div>
+        <div className="collection-toolbar">
+          <div className="filter-list" aria-label="Filter fragrances">{families.map(value => <button type="button" key={value} aria-pressed={family === value} className={family === value ? "filter active" : "filter"} onClick={() => setFamily(value)}>{value}</button>)}</div>
+          <label className="search-field"><span aria-hidden="true">⌕</span><input type="search" placeholder="Find a fragrance" aria-label="Search fragrances" value={search} onChange={event => setSearch(event.target.value)} /></label>
+        </div>
+        <div className="collection-summary"><p aria-live="polite">{shown.length} fragrance{shown.length === 1 ? "" : "s"}</p><p>Website offer · Buy 2+ of one fragrance</p></div>
+        {shown.length > 0 ? <div className="product-grid">{shown.map(product => <ProductCard key={product.id} product={product} onOpen={() => setSelected(product)} />)}</div> : <div className="empty-state"><p>No fragrance matches your search.</p><button className="button button-outline" onClick={() => { setFamily("All fragrances"); setSearch(""); }} type="button">Reset filters</button></div>}
+        <div className="collection-end"><a className="text-link" href="/amazon-catalogue">Browse the full Amazon catalogue <span aria-hidden="true">↗</span></a></div>
       </section>
-
-      <Contact />
-
-      <footer className="bg-black border-t border-[#D4AF37]/20 py-8 px-5 text-center">
-        <h3 className="text-xl font-serif font-bold text-[#F3E5AB]">
-          HIPNO-SPARK
-        </h3>
-        <p className="text-[#D4AF37] text-xs tracking-widest mt-2">
-          IGNITE YOUR IMPACT
-        </p>
-        <p className="text-gray-500 text-xs mt-5">
-          Dehradun, Uttarakhand, India
-        </p>
-        <a
-          href={`https://wa.me/${WHATSAPP_NUMBER}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-gray-300 text-sm mt-3 inline-block hover:text-[#D4AF37]"
-        >
-          WhatsApp: +91 85350 35135
-        </a>
-        <p className="text-gray-600 text-xs mt-5">
-          © {new Date().getFullYear()} HIPNO-SPARK. All rights reserved.
-        </p>
+      <section id="about" className="editorial">
+        <div className="editorial-photo"><img src="/product1/image_73d2b0d0.jpg" alt="HIPNO-SPARK handcrafted candle in a warm home setting" loading="lazy" /></div>
+        <div className="editorial-copy"><p className="eyebrow">An atmosphere of your own</p><h2 className="display-heading">A little ritual.<br />A lasting feeling.</h2><p>HIPNO-SPARK brings sculpted wax details, expressive fragrances and the simple beauty of candlelight together. Our collection is crafted to complement both everyday living and meaningful occasions.</p><a href="#collection" className="button button-outline">Explore fragrances <span aria-hidden="true">→</span></a></div>
+      </section>
+      <section className="gift-section content-width" id="gifting">
+        <div><p className="eyebrow">For celebrations &amp; businesses</p><h2 className="display-heading">Gifting, made personal.</h2><p>Discover candles for weddings, celebrations, corporate gifting and customised branding. Tell us what you have in mind.</p><a href={whatsappLink(corporateMessage)} target="_blank" rel="noopener noreferrer" className="button button-primary">Enquire about gifting <span aria-hidden="true">↗</span></a></div>
+        <img src="/product12/rose-home-decor-rose-fragrance-premium-scented-soy-wax-candle-1-original-imaht9vtswujhgsy.jpeg" alt="Rose candle with a warm, golden glow" loading="lazy" />
+      </section>
+      <footer className="site-footer" id="contact">
+        <div className="footer-grid content-width">
+          <div><img src="/logo.png" className="footer-logo" alt="HIPNO-SPARK original brand logo" loading="lazy" /><a href="/" className="footer-wordmark">HIPNO-SPARK</a><p className="footer-tagline">Ignite your impact.</p><p>Handcrafted candles · Dehradun, India</p></div>
+          <div><h3>Explore</h3><a href="#collection">300 ML collection</a><a href="/amazon-catalogue">Amazon catalogue</a><a href="#about">Our story</a></div>
+          <div><h3>Get in touch</h3><a href={whatsappLink("Hello HIPNO-SPARK! I would like to enquire about your candles.")} target="_blank" rel="noopener noreferrer">WhatsApp us ↗</a><a href={whatsappLink(corporateMessage)} target="_blank" rel="noopener noreferrer">Business &amp; gifting ↗</a><a href="tel:+918535035135">+91 85350 35135</a></div>
+        </div>
+        <div className="footer-bottom content-width"><span>© {new Date().getFullYear()} HIPNO-SPARK</span><span>Made for meaningful moments.</span></div>
       </footer>
+      {selected && <ProductDetail key={selected.id} product={selected} onClose={() => setSelected(null)} />}
     </main>
   );
 }
