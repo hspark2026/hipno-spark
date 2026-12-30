@@ -4,12 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Navbar from "../components/Navbar";
 import PromotionOrder from "../components/PromotionOrder";
 import { useCart, cartItemId } from "../components/CartProvider";
-
-const WHATSAPP_NUMBER = "918535035135";
-
-function whatsappLink(message: string) {
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-}
+import { CONTACT_EMAIL, emailLink } from "../lib/contact";
 
 interface Product {
   id: number;
@@ -482,7 +477,7 @@ function ProductDetail({ product, onClose }: { product: Product; onClose: () => 
           <PromotionOrder productName={product.name} price={product.price} promotionPercent={product.promotionPercent} cartProduct={cartProductFor(product)} onCartAdded={() => ref.current?.close()} details={[`Size: ${product.capacityMl} ML`, ...(product.weight ? [`Weight: ${product.weight}`] : []), `Wax: ${product.wax}`]} />
           <div className="detail-business">
             <div><p className="eyebrow">Business orders</p><p><strong>{rupees(product.businessPrice)}</strong> <s>{rupees(product.businessMrp)}</s></p></div>
-            <a href={whatsappLink(businessMessage)} target="_blank" rel="noopener noreferrer" className="text-link">Enquire <span aria-hidden="true">↗</span></a>
+            <a href={emailLink(`HIPNO-SPARK | Business order: ${product.name}`, businessMessage)} className="text-link">Enquire <span aria-hidden="true">↗</span></a>
           </div>
           {product.asin && <a href={`https://www.amazon.in/dp/${product.asin}`} target="_blank" rel="noopener noreferrer" className="button button-outline full-width">View on Amazon <span aria-hidden="true">↗</span></a>}
           <details className="care-details"><summary>Product features</summary><ul>{product.features.map(feature => <li key={feature}>{feature}</li>)}</ul></details>
@@ -535,14 +530,14 @@ export default function Home() {
         <div className="editorial-copy"><p className="eyebrow">An atmosphere of your own</p><h2 className="display-heading">A little ritual.<br />A lasting feeling.</h2><p>HIPNO-SPARK brings sculpted wax details, expressive fragrances and the simple beauty of candlelight together. Our collection is crafted to complement both everyday living and meaningful occasions.</p><a href="#collection" className="button button-outline">Explore fragrances <span aria-hidden="true">→</span></a></div>
       </section>
       <section className="gift-section content-width" id="gifting">
-        <div><p className="eyebrow">For celebrations &amp; businesses</p><h2 className="display-heading">Gifting, made personal.</h2><p>Discover candles for weddings, celebrations, corporate gifting and customised branding. Tell us what you have in mind.</p><a href={whatsappLink(corporateMessage)} target="_blank" rel="noopener noreferrer" className="button button-primary">Enquire about gifting <span aria-hidden="true">↗</span></a></div>
+        <div><p className="eyebrow">For celebrations &amp; businesses</p><h2 className="display-heading">Gifting, made personal.</h2><p>Discover candles for weddings, celebrations, corporate gifting and customised branding. Tell us what you have in mind.</p><a href={emailLink("HIPNO-SPARK | Corporate gifting enquiry", corporateMessage)} className="button button-primary">Email gifting enquiry <span aria-hidden="true">↗</span></a></div>
         <img src="/product12/rose-home-decor-rose-fragrance-premium-scented-soy-wax-candle-1-original-imaht9vtswujhgsy.jpeg" alt="Rose candle with a warm, golden glow" loading="lazy" />
       </section>
       <footer className="site-footer" id="contact">
         <div className="footer-grid content-width">
           <div><img src="/logo.png" className="footer-logo" alt="HIPNO-SPARK original brand logo" loading="lazy" /><a href="/" className="footer-wordmark">HIPNO-SPARK</a><p className="footer-tagline">Ignite your impact.</p><p>Handcrafted candles · Dehradun, India</p></div>
           <div><h3>Explore</h3><a href="#collection">300 ML collection</a><a href="/amazon-catalogue">Amazon catalogue</a><a href="#about">Our story</a></div>
-          <div><h3>Get in touch</h3><a href={whatsappLink("Hello HIPNO-SPARK! I would like to enquire about your candles.")} target="_blank" rel="noopener noreferrer">WhatsApp us ↗</a><a href={whatsappLink(corporateMessage)} target="_blank" rel="noopener noreferrer">Business &amp; gifting ↗</a><a href="tel:+918535035135">+91 85350 35135</a></div>
+          <div><h3>Get in touch</h3><a href={emailLink("HIPNO-SPARK | Candle enquiry", "Hello HIPNO-SPARK! I would like to enquire about your candles.")}>{CONTACT_EMAIL} ↗</a><a href={emailLink("HIPNO-SPARK | Corporate gifting enquiry", corporateMessage)}>Business &amp; gifting ↗</a></div>
         </div>
         <div className="footer-bottom content-width"><span>© {new Date().getFullYear()} HIPNO-SPARK</span><span>Made for meaningful moments.</span></div>
       </footer>

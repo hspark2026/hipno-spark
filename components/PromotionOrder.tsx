@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useCart, type CartProduct } from "./CartProvider";
+import { emailLink } from "../lib/contact";
 
 type PromotionOrderProps = {
   productName: string;
@@ -38,7 +39,7 @@ export default function PromotionOrder({ productName, price, promotionPercent, d
     "Delivery city:",
     "Please confirm availability, delivery charges and order details.",
   ].join("\n");
-  const orderUrl = `https://wa.me/918535035135?text=${encodeURIComponent(message)}`;
+  const orderUrl = emailLink(`HIPNO-SPARK | Candle order: ${productName}`, message);
 
   return (
     <div className="promotion-order">
@@ -56,8 +57,8 @@ export default function PromotionOrder({ productName, price, promotionPercent, d
         <div className="order-total" aria-live="polite"><div><span>Product total</span><strong>{money(totalPaise)}</strong></div><p>{qualifies ? `Promotion applied · You save ${money(savedPaise)}` : "Add one more candle to unlock the offer."}</p></div>
       </div>
       {cartProduct && <button type="button" className="button button-primary full-width" onClick={() => { onCartAdded?.(); cart.add(cartProduct, quantity); }}>Add to Cart <span aria-hidden="true">+</span></button>}
-      <a href={orderUrl} target="_blank" rel="noopener noreferrer" className={cartProduct ? "button button-outline full-width" : "button button-primary full-width"}>Order on WhatsApp <span aria-hidden="true">↗</span></a>
-      <p className="delivery-note">Availability and delivery charges confirmed on WhatsApp.</p>
+      <a href={orderUrl} className={cartProduct ? "button button-outline full-width" : "button button-primary full-width"}>Order by email <span aria-hidden="true">↗</span></a>
+      <p className="delivery-note">Availability and delivery charges confirmed by email.</p>
     </div>
   );
 }

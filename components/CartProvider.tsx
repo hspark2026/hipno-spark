@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { emailLink } from "../lib/contact";
 
 export type CartProduct = {
   id: string;
@@ -135,8 +136,8 @@ function CartDrawer({ items, onClose, change, remove }: { items: CartLine[]; onC
             <div><span>Subtotal</span><strong>{money(subtotal)}</strong></div>
             <div><span>Promotion savings</span><strong className="cart-saving">−{money(subtotal - total)}</strong></div>
             <div className="cart-grand-total"><span>Product total</span><strong aria-live="polite">{money(total)}</strong></div>
-            <p>Delivery charges and stock are confirmed on WhatsApp. Offers apply per fragrance when its quantity is 2 or more.</p>
-            <a href={`https://wa.me/918535035135?text=${encodeURIComponent(message)}`} className="button button-primary full-width" target="_blank" rel="noopener noreferrer">Order cart on WhatsApp <span aria-hidden="true">↗</span></a>
+            <p>Delivery charges and stock are confirmed by email. Offers apply per fragrance when its quantity is 2 or more.</p>
+            <a href={emailLink("HIPNO-SPARK | Website cart order", message)} className="button button-primary full-width">Email cart order <span aria-hidden="true">↗</span></a>
             <button type="button" className="button button-outline full-width" onClick={() => ref.current?.close()}>Continue shopping</button>
           </footer>
         </> : <div className="cart-empty"><p className="display-heading">Your cart is empty.</p><p>Choose a fragrance that feels like you.</p><a href="/#collection" className="button button-primary" onClick={() => ref.current?.close()}>Explore candles →</a></div>}

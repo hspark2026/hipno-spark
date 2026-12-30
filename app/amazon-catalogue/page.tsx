@@ -1,6 +1,7 @@
 import products from "../../data/amazon-products.json";
 import PromotionOrder from "../../components/PromotionOrder";
 import Navbar from "../../components/Navbar";
+import { emailLink } from "../../lib/contact";
 
 type AmazonProduct = {
   asin: string;
@@ -27,7 +28,6 @@ const catalogue = products as AmazonProduct[];
 const candles300 = catalogue.filter((product) => product.capacityMl === 300);
 const otherProducts = catalogue.filter((product) => product.capacityMl !== 300);
 const displayCatalogue = [...candles300, ...otherProducts];
-const whatsappNumber = "918535035135";
 
 function orderLink(product: AmazonProduct, business = false) {
   const message = [
@@ -41,7 +41,7 @@ function orderLink(product: AmazonProduct, business = false) {
       ? `Business price: ₹${product.businessPrice} per candle (please confirm eligibility)`
       : `Listed price: ${product.price && product.price > 0 ? `₹${product.price}` : "Please confirm"}`,
   ].join("\n");
-  return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+  return emailLink(business ? "HIPNO-SPARK | Business order enquiry" : "HIPNO-SPARK | Product enquiry", message);
 }
 
 export default function AmazonCataloguePage() {
@@ -80,9 +80,9 @@ export default function AmazonCataloguePage() {
                       <div><dt>Amazon snapshot price</dt><dd>{product.price && product.price > 0 ? `₹${product.price}` : "Not available"}</dd></div>
                     </dl></details>
                     <div style={{marginTop: 16}}>
-                    {product.capacityMl === 300 && product.promotionPercent && product.price ? <PromotionOrder productName={product.name} price={product.price} promotionPercent={product.promotionPercent} cartProduct={{ id: product.asin === "B0HTQ77JBD" ? "B0HX8JJKZ6" : product.asin, name: product.name, image: images[0] || "", price: product.price, promotionPercent: product.promotionPercent }} details={[`ASIN: ${product.asin}`, `SKU: ${product.sku}`, "Size: 300 ML"]} /> : <a href={orderLink(product)} target="_blank" rel="noreferrer" className="button button-primary full-width">Enquire on WhatsApp ↗</a>}
+                    {product.capacityMl === 300 && product.promotionPercent && product.price ? <PromotionOrder productName={product.name} price={product.price} promotionPercent={product.promotionPercent} cartProduct={{ id: product.asin === "B0HTQ77JBD" ? "B0HX8JJKZ6" : product.asin, name: product.name, image: images[0] || "", price: product.price, promotionPercent: product.promotionPercent }} details={[`ASIN: ${product.asin}`, `SKU: ${product.sku}`, "Size: 300 ML"]} /> : <a href={orderLink(product)} className="button button-primary full-width">Enquire by email ↗</a>}
                     </div>
-                    {product.capacityMl === 300 && <div className="detail-business"><div><p className="eyebrow">Business orders</p><p><strong>₹{product.businessPrice}</strong> <s>₹{product.businessMrp}</s></p></div><a href={orderLink(product, true)} target="_blank" rel="noreferrer" className="text-link">Enquire ↗</a></div>}
+                    {product.capacityMl === 300 && <div className="detail-business"><div><p className="eyebrow">Business orders</p><p><strong>₹{product.businessPrice}</strong> <s>₹{product.businessMrp}</s></p></div><a href={orderLink(product, true)} className="text-link">Enquire ↗</a></div>}
                     {product.asin && <div className="catalogue-links"><a href={`https://www.amazon.in/dp/${product.asin}`} target="_blank" rel="noreferrer" className="button button-outline full-width">View on Amazon ↗</a></div>}
                   </div>
                 </article>
