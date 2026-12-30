@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Navbar from "../components/Navbar";
 import PromotionOrder from "../components/PromotionOrder";
 import { useCart, cartItemId } from "../components/CartProvider";
-import { CONTACT_EMAIL, emailLink } from "../lib/contact";
+import { CONTACT_EMAIL, INSTAGRAM_URL, emailLink } from "../lib/contact";
 
 import { products, type Product } from "../data/candle-products";
 
@@ -147,7 +147,7 @@ export default function Home() {
         <div className="footer-grid content-width">
           <div><img src="/logo.png" className="footer-logo" alt="HIPNO-SPARK original brand logo" loading="lazy" /><a href="/" className="footer-wordmark">HIPNO-SPARK</a><p className="footer-tagline">Ignite your impact.</p><p>Handmade &amp; handcrafted candles · Dehradun, India</p></div>
           <div><h3>Explore</h3><a href="#collection">300 ML collection</a><a href="/amazon-catalogue">Amazon catalogue</a><a href="#about">Our story</a></div>
-          <div><h3>Get in touch</h3><a href={emailLink("HIPNO-SPARK | Candle enquiry", "Hello HIPNO-SPARK! I would like to enquire about your candles.")}>{CONTACT_EMAIL} ↗</a><a href={emailLink("HIPNO-SPARK | Corporate gifting enquiry", corporateMessage)}>Business &amp; gifting ↗</a></div>
+          <div><h3>Get in touch</h3><a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">Instagram @hipnospark ↗</a><a href={emailLink("HIPNO-SPARK | Candle enquiry", "Hello HIPNO-SPARK! I would like to enquire about your candles.")}>{CONTACT_EMAIL} ↗</a><a href={emailLink("HIPNO-SPARK | Corporate gifting enquiry", corporateMessage)}>Business &amp; gifting ↗</a></div>
         </div>
         <div className="footer-bottom content-width"><span>© {new Date().getFullYear()} HIPNO-SPARK</span><span>Made for meaningful moments.</span></div>
       </footer>
