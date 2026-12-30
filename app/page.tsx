@@ -521,7 +521,7 @@ export default function Home() {
           <div className="filter-list" aria-label="Filter fragrances">{families.map(value => <button type="button" key={value} aria-pressed={family === value} className={family === value ? "filter active" : "filter"} onClick={() => setFamily(value)}>{value}</button>)}</div>
           <label className="search-field"><span aria-hidden="true">⌕</span><input type="search" placeholder="Find a fragrance" aria-label="Search fragrances" value={search} onChange={event => setSearch(event.target.value)} /></label>
         </div>
-        <div className="collection-summary"><p aria-live="polite">{shown.length} fragrance{shown.length === 1 ? "" : "s"}</p><p>Website offer · Buy 2+ of one fragrance</p></div>
+        <div className="collection-summary"><p aria-live="polite">{shown.length} fragrance{shown.length === 1 ? "" : "s"}</p><p>Website offer · Mix & match any 2+ candles</p></div>
         {shown.length > 0 ? <div className="product-grid">{shown.map(product => <ProductCard key={product.id} product={product} onOpen={() => setSelected(product)} />)}</div> : <div className="empty-state"><p>No fragrance matches your search.</p><button className="button button-outline" onClick={() => { setFamily("All fragrances"); setSearch(""); }} type="button">Reset filters</button></div>}
         <div className="collection-end"><a className="text-link" href="/amazon-catalogue">Browse the full Amazon catalogue <span aria-hidden="true">↗</span></a></div>
       </section>

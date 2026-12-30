@@ -15,7 +15,7 @@ export default function Navbar() {
           <div className="promotion-banner-copy">
             <p className="promotion-banner-kicker">300 ML collection · Buy 2 or more</p>
             <p className="promotion-banner-title">2% · 5% · 10% <em>OFF</em></p>
-            <p className="promotion-banner-note">On the same fragrance · discount varies by scent · website orders only</p>
+            <p className="promotion-banner-note">Mix & match any 2+ 300 ML candles · discount varies by scent · website orders only</p>
           </div>
           <a className="promotion-banner-cta" href="/#collection">Shop the offer <span aria-hidden="true">→</span></a>
         </div>

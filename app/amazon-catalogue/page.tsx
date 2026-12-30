@@ -57,7 +57,7 @@ export default function AmazonCataloguePage() {
           <p style={{marginTop: 15}}>{catalogue.length} Amazon listings</p>
         </header>
         <section className="catalogue-grid">
-          <div id="300ml" className="catalogue-heading"><h2>300 ML candle collection</h2><p>Retail ₹420 · MRP ₹1,150 · Business ₹399 · Business MRP ₹999. Buy 2+ of the same fragrance to unlock website-only discounts of 2%, 5% or 10%.</p></div>
+          <div id="300ml" className="catalogue-heading"><h2>300 ML candle collection</h2><p>Retail ₹420 · MRP ₹1,150 · Business ₹399 · Business MRP ₹999. Mix & match any 2+ 300 ML candles to unlock website-only discounts of 2%, 5% or 10% on each candle.</p></div>
           {displayCatalogue.map((product, index) => {
             const images = product.images ?? [];
             return (

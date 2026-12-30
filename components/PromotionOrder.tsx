@@ -33,7 +33,7 @@ export default function PromotionOrder({ productName, price, promotionPercent, d
     ...details,
     `Quantity: ${quantity}`,
     `Regular price: ${money(basePaise)} per candle`,
-    qualifies ? `Website promotion: ${promotionPercent}% off (minimum 2 of this fragrance)` : "Website promotion: not applied (minimum 2 candles)",
+    qualifies ? `Website promotion: ${promotionPercent}% off (minimum 2 candles in order)` : "Website promotion: not applied (minimum 2 candles)",
     `Price per candle: ${money(unitPaise)}`,
     `Product total: ${money(totalPaise)}`,
     "Delivery city:",
@@ -45,7 +45,7 @@ export default function PromotionOrder({ productName, price, promotionPercent, d
     <div className="promotion-order">
       <div className="promotion-box">
         <div className="promotion-heading"><span>Buy 2+ · {promotionPercent}% off</span><strong>{money(offerUnitPaise)} each</strong></div>
-        <p className="promotion-terms">Same fragrance · website only · not combined with business pricing.</p>
+        <p className="promotion-terms">Mix & match any 2+ eligible 300 ML candles in your cart. Website orders only · not combined with business pricing.</p>
         <div className="quantity-row">
           <span>Quantity</span>
           <div className="quantity-stepper">
@@ -54,7 +54,7 @@ export default function PromotionOrder({ productName, price, promotionPercent, d
             <button type="button" onClick={() => setQuantity(q => Math.min(999, q + 1))} disabled={quantity === 999} aria-label={`Increase ${productName} quantity`}>+</button>
           </div>
         </div>
-        <div className="order-total" aria-live="polite"><div><span>Product total</span><strong>{money(totalPaise)}</strong></div><p>{qualifies ? `Promotion applied · You save ${money(savedPaise)}` : "Add one more candle to unlock the offer."}</p></div>
+        <div className="order-total" aria-live="polite"><div><span>Product total</span><strong>{money(totalPaise)}</strong></div><p>{qualifies ? `Promotion applied · You save ${money(savedPaise)}` : cartProduct && cart.count >= 1 ? "Add to cart to unlock the offer with your other candle(s)." : "Add another 300 ML candle to your cart or increase the quantity to unlock the offer."}</p></div>
       </div>
       {cartProduct && <button type="button" className="button button-primary full-width" onClick={() => { onCartAdded?.(); cart.add(cartProduct, quantity); }}>Add to Cart <span aria-hidden="true">+</span></button>}
       <a href={orderUrl} className={cartProduct ? "button button-outline full-width" : "button button-primary full-width"}>Order by email <span aria-hidden="true">↗</span></a>

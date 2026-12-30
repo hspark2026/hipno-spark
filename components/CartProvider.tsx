@@ -28,9 +28,9 @@ export function cartItemId(asin?: string, name = "") {
 const money = (paise: number) =>
   new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", minimumFractionDigits: paise % 100 ? 2 : 0, maximumFractionDigits: 2 }).format(paise / 100);
 
-function lineTotal(item: CartLine) {
+function lineTotal(item: CartLine, qualifies: boolean) {
   const regular = Math.round(item.price * 100);
-  const unit = item.quantity >= 2 ? Math.round(regular * (100 - item.promotionPercent) / 100) : regular;
+  const unit = qualifies ? Math.round(regular * (100 - item.promotionPercent) / 100) : regular;
   return { regular, unit, subtotal: regular * item.quantity, total: unit * item.quantity };
 }
 
@@ -91,18 +91,20 @@ function CartDrawer({ items, onClose, change, remove }: { items: CartLine[]; onC
     if (dialog && !dialog.open) dialog.showModal();
   }, []);
   const count = items.reduce((sum, item) => sum + item.quantity, 0);
-  const subtotal = items.reduce((sum, item) => sum + lineTotal(item).subtotal, 0);
-  const total = items.reduce((sum, item) => sum + lineTotal(item).total, 0);
+  const qualifies = count >= 2;
+  const subtotal = items.reduce((sum, item) => sum + lineTotal(item, qualifies).subtotal, 0);
+  const total = items.reduce((sum, item) => sum + lineTotal(item, qualifies).total, 0);
   const message = [
     "Hello HIPNO-SPARK!",
     "I would like to place a website cart order:",
     ...items.flatMap((item, index) => {
-      const price = lineTotal(item);
-      return ["", `${index + 1}. ${item.name} — 300 ML`, `Quantity: ${item.quantity}`, `Price per candle: ${money(price.unit)}`, ...(item.quantity >= 2 ? [`Promotion: ${item.promotionPercent}% off`] : []), `Line total: ${money(price.total)}`];
+      const price = lineTotal(item, qualifies);
+      return ["", `${index + 1}. ${item.name} — 300 ML`, `Quantity: ${item.quantity}`, `Price per candle: ${money(price.unit)}`, ...(qualifies ? [`Promotion: ${item.promotionPercent}% off`] : []), `Line total: ${money(price.total)}`];
     }),
     "",
     `Subtotal: ${money(subtotal)}`,
     `Promotion saving: ${money(subtotal - total)}`,
+    ...(qualifies ? ["Multi-buy offer applied: any 2+ eligible 300 ML candles"] : []),
     `Product total: ${money(total)}`,
     "Delivery city:",
     "Please confirm stock, delivery charges and payment details.",
@@ -115,13 +117,13 @@ function CartDrawer({ items, onClose, change, remove }: { items: CartLine[]; onC
         {items.length ? <>
           <div className="cart-items">
             {items.map(item => {
-              const price = lineTotal(item);
+              const price = lineTotal(item, qualifies);
               return (
                 <article className="cart-line" key={item.id}>
                   <div className="cart-thumbnail">{item.image && <img src={item.image} alt={item.name} />}</div>
                   <div className="cart-line-info">
                     <h3>{item.name}</h3><p className="cart-size">300 ML · {money(price.unit)} each</p>
-                    <p className="cart-line-offer">{item.quantity >= 2 ? `${item.promotionPercent}% offer applied` : `Add 1 more to save ${item.promotionPercent}%`}</p>
+                    <p className="cart-line-offer">{qualifies ? `${item.promotionPercent}% offer applied` : `Add another 300 ML candle to save ${item.promotionPercent}%`}</p>
                     <div className="cart-line-controls">
                       <div className="quantity-stepper"><button type="button" disabled={item.quantity <= 1} aria-label={`Decrease ${item.name} in cart`} onClick={() => change(item.id, -1)}>−</button><output aria-label={`${item.name} cart quantity`}>{item.quantity}</output><button type="button" disabled={item.quantity >= 999} aria-label={`Increase ${item.name} in cart`} onClick={() => change(item.id, 1)}>+</button></div>
                       <button className="cart-remove" type="button" onClick={() => remove(item.id)} aria-label={`Remove ${item.name} from cart`}>Remove</button>
@@ -136,7 +138,7 @@ function CartDrawer({ items, onClose, change, remove }: { items: CartLine[]; onC
             <div><span>Subtotal</span><strong>{money(subtotal)}</strong></div>
             <div><span>Promotion savings</span><strong className="cart-saving">−{money(subtotal - total)}</strong></div>
             <div className="cart-grand-total"><span>Product total</span><strong aria-live="polite">{money(total)}</strong></div>
-            <p>Delivery charges and stock are confirmed by email. Offers apply per fragrance when its quantity is 2 or more.</p>
+            <p>Delivery charges and stock are confirmed by email. Mix & match: buy any 2 or more 300 ML candles. Each candle receives its assigned discount.</p>
             <a href={emailLink("HIPNO-SPARK | Website cart order", message)} className="button button-primary full-width">Email cart order <span aria-hidden="true">↗</span></a>
             <button type="button" className="button button-outline full-width" onClick={() => ref.current?.close()}>Continue shopping</button>
           </footer>
