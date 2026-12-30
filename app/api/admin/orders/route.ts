@@ -4,7 +4,7 @@ import { fulfillmentStatuses, paymentStatuses, type OrderRecord } from "../../..
 export async function GET(request: Request) {
   if (!adminReady()) return json({ error: "Admin database setup is not complete." }, 503);
   if (!await isAdmin(request)) return json({ error: "Sign in to view orders." }, 401);
-  try { return json({ orders: await listOrders() }); }
+  try { return json({ orders: await listOrders(request) }); }
   catch { return json({ error: "Could not load orders." }, 503); }
 }
 export async function PATCH(request: Request) {
@@ -18,7 +18,7 @@ export async function PATCH(request: Request) {
     const reference = typeof data.payment_reference === "string" ? data.payment_reference.trim().slice(0, 120) : null;
     if (data.payment_status === "paid" && (!reference || data.shipping_paise === null)) return json({ error: "Confirm delivery charges and enter the verified payment reference before marking paid." }, 400);
     const note = typeof data.admin_note === "string" ? data.admin_note.trim().slice(0, 1000) : null;
-    const order = await updateOrder(data.id, { fulfillment_status: data.fulfillment_status, payment_status: data.payment_status, shipping_paise: data.shipping_paise, payment_reference: reference, admin_note: note });
+    const order = await updateOrder(request, data.id, { fulfillment_status: data.fulfillment_status, payment_status: data.payment_status, shipping_paise: data.shipping_paise, payment_reference: reference, admin_note: note });
     return order ? json({ order }) : json({ error: "Order not found." }, 404);
   } catch { return json({ error: "Unable to update the order." }, 503); }
 }

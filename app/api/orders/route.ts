@@ -14,8 +14,8 @@ export async function POST(request: Request) {
     const order = createOrder(id, customer, quote);
     if (databaseReady()) {
       try {
-        await insertOrder(order);
-        return json({ stored: true, order }, 201);
+        const saved = await insertOrder(order);
+        return json({ stored: true, order: saved }, 201);
       } catch {
         return json({ stored: false, order, message: "Order not saved online. Please send your order request by email." }, 503);
       }

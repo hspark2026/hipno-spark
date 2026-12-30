@@ -2,17 +2,17 @@
 
 The website supports 300 ML checkout, server-calculated mixed-fragrance offers, pro forma orders, and a private admin dashboard. Payment gateway and GST tax invoices are not activated.
 
-## Configure the private database
-1. Create a free Supabase project (do not choose a paid plan unless separately authorised).
-2. Run `supabase/schema.sql` in SQL Editor to create the private `hipno_orders` table and access restrictions.
-3. Create a Supabase Authentication user for the authorised business administrator (email `hipnospark@gmail.com`); the administrator sets their own password privately. Disable public user sign-ups.
-4. In the Vercel project settings, set production-only server environment variables: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (server-only service role/secret), `SUPABASE_ANON_KEY` (anonymous/publishable API key) and `ADMIN_EMAIL` (authorised administrator email).
-5. Redeploy. Never paste keys/passwords into the chat, repository, public frontend or screenshots.
+## Production architecture
+The HIPNO-SPARK Supabase project hosts `public.hipno_orders` and the deployed `hipno-orders` Edge Function. The database table has RLS, no direct client access, and explicit service-role grants. The Next.js site uses the project's **publishable** key; the privileged secret remains injected inside Supabase Edge Functions and is never committed. The function recalculates every order from catalogue and validated customer data, applies a basic repeated-email request limit, and verifies the actual Supabase access token and confirmed admin email for every private admin action.
 
-## Verify before relying on this system
-- Test a clearly designated order request and check that it appears privately at `/admin`.
-- Sign out and confirm that unauthenticated requests to admin endpoints show no customer details.
-- Verify forwarding, payment and shipping instructions manually.
-- Use Print / Save bill as PDF for a pro forma order summary. This is **not** a GST tax invoice or payment receipt. Do not mark paid until actual receipt is verified.
+Deployment source is under `supabase/functions/hipno-orders/`. When changing catalogue prices/promotions or order validation, regenerate its `candle-products.ts` and `orders.ts` from the shared app sources and redeploy the Edge Function before deploying the web changes. Do not enable automatic branching or paid plans without owner approval.
+ 
+## Secure admin account
+In Supabase Authentication > Users, create an account for `hipnospark@gmail.com` with a strong password that the owner chooses privately and confirms their email. Disable public sign-ups in Authentication settings. Only the confirmed business email may access admin data. Do not share the password, secret key or service role key in chat, GitHub or public frontend.
 
-If database configuration is missing or an insert fails, checkout generates only an email draft and clearly says the request was not saved. The database Free plan can pause after inactivity. Actual commercial hosting plan and quotas should be confirmed by the owner before processing live orders. 
+## Test and launch
+- Verify checkout storage with a clearly designated test order; remove only that test order afterward. Do not send test emails or mark payment paid.
+- Confirm signed-out admin requests reveal no customer data; test the authorized login once the owner creates the password.
+- Delivery fees and payment instructions remain manually confirmed; no actual gateway connected.
+- Print / Save PDF creates a pro forma order summary; not a GST tax invoice or payment receipt.
+- Supabase Free has quotas and may pause after inactivity. Verify commercial hosting plan and quotas before accepting live orders.
