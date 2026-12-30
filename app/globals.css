@@ -315,3 +315,29 @@ body:has(.cart-drawer[open]) { overflow: hidden; }
   .cart-header { padding: 8px 16px; }
   .cart-summary .button { min-height: 35px; padding: 7px 14px; }
 }
+
+/* Shared website-wide promotion campaign */
+.promotion-banner { background: #383e32; color: #fffdf6; border-bottom: 1px solid #aa8e60; }
+.promotion-banner-inner { min-height: 104px; display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 24px; align-items: center; padding-block: 10px; }
+.promotion-banner-visual { display: flex; align-items: center; gap: 5px; height: 84px; }
+.promotion-banner-visual img { width: 68px; height: 84px; object-fit: contain; background: #292b24; border: 1px solid #817b65; }
+.promotion-banner-copy { min-width: 0; }
+.promotion-banner-kicker { color: #e6cfa8; font-size: 10px; font-weight: 650; text-transform: uppercase; letter-spacing: .15em; line-height: 1.4; }
+.promotion-banner-title { font-family: Georgia, serif; font-size: clamp(28px, 3vw, 39px); line-height: 1.15; letter-spacing: -.035em; font-weight: 400; margin-block: 3px; }
+.promotion-banner-title em { color: #e6cfa8; font-style: normal; font-size: .72em; letter-spacing: .055em; }
+.promotion-banner-note { color: #e1e1d6; font-size: 11px; line-height: 1.45; }
+.promotion-banner-cta { display: inline-flex; align-items: center; justify-content: center; gap: 20px; padding: 12px 17px; color: #2d3229; background: #e4d5b7; font-size: 12px; font-weight: 600; border: 1px solid #e4d5b7; white-space: nowrap; transition: background .2s; }
+.promotion-banner-cta:hover { background: #fff8e8; border-color: #fff8e8; }
+.promotion-banner-cta:focus-visible { outline-color: #fff8e8; }
+@media (max-width: 767px) {
+  .promotion-banner-inner { min-height: 0; grid-template-columns: minmax(0,1fr) auto; gap: 9px 11px; padding-block: 13px; }
+  .promotion-banner-visual { display: none; }
+  .promotion-banner-kicker { font-size: 9px; letter-spacing: .05em; }
+  .promotion-banner-title { font-size: 25px; line-height: 1.13; white-space: normal; }
+  .promotion-banner-note { font-size: 10px; }
+  .promotion-banner-cta { padding: 9px 10px; gap: 6px; font-size: 10px; }
+}
+@media (max-width: 350px) {
+  .promotion-banner-inner { grid-template-columns: minmax(0,1fr); gap: 9px; }
+  .promotion-banner-cta { justify-self: start; }
+}
