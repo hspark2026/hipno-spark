@@ -16,10 +16,10 @@ const geistMono = Geist_Mono({
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
 export const metadata: Metadata = {
-  title: "HIPNO-SPARK | Handcrafted Scented Candles",
-  description: "Discover HIPNO-SPARK handcrafted scented candles and shop the 300 ML collection.",
+  title: "HIPNO-SPARK | Handmade & Handcrafted Candles",
+  description: "Discover HIPNO-SPARK handmade, hand-poured scented candles crafted in Dehradun, India. Shop the 300 ML collection.",
   icons: { icon: "/logo.png" },
-  openGraph: { title: "HIPNO-SPARK | Handcrafted Scented Candles", description: "Find your signature scent. Discover the 300 ML handcrafted candle collection.", images: ["/product11/lavender-home-decor-aromatic-lavender-scented-candle-1-lfpc300ml-original-imaht9u5t74k7zhx.jpeg"] },
+  openGraph: { title: "HIPNO-SPARK | Handmade & Handcrafted Candles", description: "Find your signature scent. Discover the 300 ML handmade, handcrafted candle collection.", images: ["/product11/lavender-home-decor-aromatic-lavender-scented-candle-1-lfpc300ml-original-imaht9u5t74k7zhx.jpeg"] },
 };
 
 export default function RootLayout({

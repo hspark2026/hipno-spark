@@ -49,7 +49,7 @@ function ProductCard({ product, onOpen }: { product: Product; onOpen: () => void
       <div className="product-card-content">
         <div className="product-meta"><span>{familyFor(product)}</span><span>{product.capacityMl} ML</span></div>
         <h3><button type="button" onClick={onOpen}>{product.name}</button></h3>
-        <p className="product-note">{product.subtitle}</p>
+        <p className="product-note">Handmade · {product.subtitle}</p>
         <div className="card-price"><strong>{rupees(product.price)}</strong><s>{rupees(product.mrp)}</s></div>
         <div className="card-benefits"><p className="offer-line">Buy 2+ &amp; save {product.promotionPercent}%</p><span>Business {rupees(product.businessPrice)}</span></div>
         <div className="card-actions"><button type="button" className="button button-primary" onClick={() => cart.add(cartProductFor(product))} aria-label={`Add ${product.name} to cart`}>Add to Cart <span aria-hidden="true">+</span></button><button type="button" className="button button-outline" onClick={onOpen}>Details <span aria-hidden="true">→</span></button></div>
@@ -78,7 +78,7 @@ function ProductDetail({ product, onClose }: { product: Product; onClose: () => 
       <div className="detail-wrapper">
         <div className="detail-photo"><Gallery product={product} /></div>
         <div className="detail-info">
-          <p className="eyebrow">{familyFor(product)} / {product.capacityMl} ML</p>
+          <p className="eyebrow">Handmade · {familyFor(product)} / {product.capacityMl} ML</p>
           <h2 className="display-heading detail-title">{product.name}</h2>
           <p className="detail-subtitle">{product.subtitle}</p>
           <div className="card-price detail-price"><strong>{rupees(product.price)}</strong><s>{rupees(product.mrp)}</s></div>
@@ -111,9 +111,9 @@ export default function Home() {
       <Navbar />
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-copy">
-          <p className="eyebrow">Handcrafted home fragrance · India</p>
+          <p className="eyebrow">Handmade &amp; handcrafted candles · India</p>
           <h1 className="display-heading" id="hero-title">Make the<br className="desktop-break" /> everyday <em>glow.</em></h1>
-          <p>Beautifully scented, hand-poured candles made for quiet moments, thoughtful gifts and the spaces you love.</p>
+          <p>Handmade, hand-poured scented candles crafted for quiet moments, thoughtful gifts and the spaces you love.</p>
           <div className="hero-actions"><a href="#collection" className="button button-primary">Shop the collection <span aria-hidden="true">→</span></a><a href="#about" className="text-link">Discover our story</a></div>
           <div className="hero-price-note">300 ML collection <span>·</span> ₹420 per candle</div>
         </div>
@@ -123,10 +123,10 @@ export default function Home() {
         </div>
       </section>
       <section className="brand-strip" aria-label="Our collection at a glance">
-        <div>Hand-poured candles</div><div>14 signature fragrances</div><div>Thoughtful gifting</div>
+        <div>Handmade &amp; hand-poured</div><div>14 signature fragrances</div><div>Thoughtful gifting</div>
       </section>
       <section className="collection-section content-width" id="collection">
-        <div className="section-intro"><div><p className="eyebrow">The 300 ML collection</p><h2 className="display-heading">Find your signature scent.</h2></div><p>From blooming florals to refreshing coastal notes and comforting café aromas. Choose a fragrance that feels like you.</p></div>
+        <div className="section-intro"><div><p className="eyebrow">The handmade 300 ML collection</p><h2 className="display-heading">Find your signature scent.</h2></div><p>Discover our handmade candles, from blooming florals and refreshing coastal notes to comforting café aromas.</p></div>
         <div className="collection-toolbar">
           <div className="filter-list" aria-label="Filter fragrances">{families.map(value => <button type="button" key={value} aria-pressed={family === value} className={family === value ? "filter active" : "filter"} onClick={() => setFamily(value)}>{value}</button>)}</div>
           <label className="search-field"><span aria-hidden="true">⌕</span><input type="search" placeholder="Find a fragrance" aria-label="Search fragrances" value={search} onChange={event => setSearch(event.target.value)} /></label>
@@ -137,15 +137,15 @@ export default function Home() {
       </section>
       <section id="about" className="editorial">
         <div className="editorial-photo"><img src="/product1/image_73d2b0d0.jpg" alt="HIPNO-SPARK handcrafted candle in a warm home setting" loading="lazy" /></div>
-        <div className="editorial-copy"><p className="eyebrow">An atmosphere of your own</p><h2 className="display-heading">A little ritual.<br />A lasting feeling.</h2><p>HIPNO-SPARK brings sculpted wax details, expressive fragrances and the simple beauty of candlelight together. Our collection is crafted to complement both everyday living and meaningful occasions.</p><a href="#collection" className="button button-outline">Explore fragrances <span aria-hidden="true">→</span></a></div>
+        <div className="editorial-copy"><p className="eyebrow">The art of handmade candle making</p><h2 className="display-heading">A little ritual.<br />A lasting feeling.</h2><p>At HIPNO-SPARK, candle making is a handicraft. Our handmade, hand-poured candles bring expressive fragrances, sculpted wax details and the simple beauty of candlelight together. Crafted in Dehradun, India, for everyday living and meaningful occasions.</p><a href="#collection" className="button button-outline">Explore fragrances <span aria-hidden="true">→</span></a></div>
       </section>
       <section className="gift-section content-width" id="gifting">
-        <div><p className="eyebrow">For celebrations &amp; businesses</p><h2 className="display-heading">Gifting, made personal.</h2><p>Discover candles for weddings, celebrations, corporate gifting and customised branding. Tell us what you have in mind.</p><a href={emailLink("HIPNO-SPARK | Corporate gifting enquiry", corporateMessage)} className="button button-primary">Email gifting enquiry <span aria-hidden="true">↗</span></a></div>
+        <div><p className="eyebrow">For celebrations &amp; businesses</p><h2 className="display-heading">Gifting, made personal.</h2><p>Discover handmade candles for weddings, celebrations, corporate gifting and customised branding. Tell us what you have in mind.</p><a href={emailLink("HIPNO-SPARK | Corporate gifting enquiry", corporateMessage)} className="button button-primary">Email gifting enquiry <span aria-hidden="true">↗</span></a></div>
         <img src="/product12/rose-home-decor-rose-fragrance-premium-scented-soy-wax-candle-1-original-imaht9vtswujhgsy.jpeg" alt="Rose candle with a warm, golden glow" loading="lazy" />
       </section>
       <footer className="site-footer" id="contact">
         <div className="footer-grid content-width">
-          <div><img src="/logo.png" className="footer-logo" alt="HIPNO-SPARK original brand logo" loading="lazy" /><a href="/" className="footer-wordmark">HIPNO-SPARK</a><p className="footer-tagline">Ignite your impact.</p><p>Handcrafted candles · Dehradun, India</p></div>
+          <div><img src="/logo.png" className="footer-logo" alt="HIPNO-SPARK original brand logo" loading="lazy" /><a href="/" className="footer-wordmark">HIPNO-SPARK</a><p className="footer-tagline">Ignite your impact.</p><p>Handmade &amp; handcrafted candles · Dehradun, India</p></div>
           <div><h3>Explore</h3><a href="#collection">300 ML collection</a><a href="/amazon-catalogue">Amazon catalogue</a><a href="#about">Our story</a></div>
           <div><h3>Get in touch</h3><a href={emailLink("HIPNO-SPARK | Candle enquiry", "Hello HIPNO-SPARK! I would like to enquire about your candles.")}>{CONTACT_EMAIL} ↗</a><a href={emailLink("HIPNO-SPARK | Corporate gifting enquiry", corporateMessage)}>Business &amp; gifting ↗</a></div>
         </div>

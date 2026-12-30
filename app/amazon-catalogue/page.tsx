@@ -50,14 +50,14 @@ export default function AmazonCataloguePage() {
       <Navbar />
       <div className="content-width catalogue-inner">
         <header className="catalogue-header">
-          <p className="eyebrow">HIPNO-SPARK · Amazon listings</p>
+          <p className="eyebrow">HIPNO-SPARK · Handmade candles</p>
           <h1 className="display-heading">The complete catalogue.</h1>
-          <p>Explore our full candle collection and Amazon listing details. Website-only promotions apply to eligible 300 ML orders. Confirm current Amazon offers and availability on the Amazon product page.</p>
+          <p>Explore our handmade candle collection and Amazon listing details. Website-only promotions apply to eligible 300 ML orders. Confirm current Amazon offers and availability on the Amazon product page.</p>
           <div className="catalogue-jump"><a href="#300ml" className="button button-primary">300 ML collection</a><a href="#other-products" className="button button-outline">Other products</a><a href="/#collection" className="button button-outline">Shop fragrances</a></div>
           <p style={{marginTop: 15}}>{catalogue.length} Amazon listings</p>
         </header>
         <section className="catalogue-grid">
-          <div id="300ml" className="catalogue-heading"><h2>300 ML candle collection</h2><p>Retail ₹420 · MRP ₹1,150 · Business ₹399 · Business MRP ₹999. Mix & match any 2+ 300 ML candles to unlock website-only discounts of 2%, 5% or 10% on each candle.</p></div>
+          <div id="300ml" className="catalogue-heading"><h2>300 ML handmade candle collection</h2><p>Retail ₹420 · MRP ₹1,150 · Business ₹399 · Business MRP ₹999. Mix & match any 2+ 300 ML candles to unlock website-only discounts of 2%, 5% or 10% on each candle.</p></div>
           {displayCatalogue.map((product, index) => {
             const images = product.images ?? [];
             return (
