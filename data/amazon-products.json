@@ -45,16 +45,16 @@
     "imageUrl": "",
     "listingCreated": "2026-12-22 10:57:29 IST",
     "images": [
-      "/Product3/image_SL1024_.jpg",
-      "/Product3/image_8b7f712e.jpg",
-      "/Product3/cimage_aaa64426.jpg",
-      "/Product3/cimage_fb029c9c.jpg"
+      "/Product4/image_7cefb797.jpg",
+      "/Product4/image_80e524a7.jpg",
+      "/Product4/image_1545b2c8.jpg"
     ],
     "capacityMl": 300,
     "mrp": 1150,
     "businessMrp": 999,
     "businessPrice": 399,
-    "variationParentAsin": "B0HY7PRSBF"
+    "variationParentAsin": "B0HY7PRSBF",
+    "promotionPercent": 2
   },
   {
     "asin": "B0HM3NGFRD",
@@ -116,16 +116,17 @@
     "imageUrl": "",
     "listingCreated": "2026-12-04 12:35:14 IST",
     "images": [
-      "/product10/image_7e43c17b.jpg",
-      "/product10/image_8db21a33.jpg",
+      "/product10/ocean-breeze-home-decor-ocean-breeze-scented-soy-wax-candle-in-original-imahtzpvaz3ahzym.jpeg",
       "/product10/ocean-breeze-home-decor-ocean-breeze-scented-soy-wax-candle-in-original-imahtznkh9zzz6yx.jpeg",
-      "/product10/ocean-breeze-home-decor-ocean-breeze-scented-soy-wax-candle-in-original-imahtzpvaz3ahzym.jpeg"
+      "/product10/image_7e43c17b.jpg",
+      "/product10/image_8db21a33.jpg"
     ],
     "capacityMl": 300,
     "mrp": 1150,
     "businessMrp": 999,
     "businessPrice": 399,
-    "variationParentAsin": "B0HY7PRSBF"
+    "variationParentAsin": "B0HY7PRSBF",
+    "promotionPercent": 5
   },
   {
     "asin": "B0HNT6MQSQ",
@@ -196,8 +197,8 @@
     "imageUrl": "",
     "listingCreated": "2026-10-27 15:22:31 IST",
     "images": [
-      "/product8/image_coffee_topbottom.jpg",
       "/product8/image_abb6c3dd.jpg",
+      "/product8/image_coffee_topbottom.jpg",
       "/product8/image_d5ac9743.jpg",
       "/product8/image_f532ac78.jpg"
     ],
@@ -205,7 +206,8 @@
     "mrp": 1150,
     "businessMrp": 999,
     "businessPrice": 399,
-    "variationParentAsin": "B0HY7PRSBF"
+    "variationParentAsin": "B0HY7PRSBF",
+    "promotionPercent": 10
   },
   {
     "asin": "B0HF1XVGF6",
@@ -239,16 +241,17 @@
     "imageUrl": "",
     "listingCreated": "2026-12-07 12:35:17 IST",
     "images": [
-      "/Product6/image_2dc65687.jpg",
+      "/Product6/image_8cabdbbd.jpg",
       "/Product6/image_6356404a.jpg",
       "/Product6/image_8c604f92.jpg",
-      "/Product6/image_8cabdbbd.jpg"
+      "/Product6/image_2dc65687.jpg"
     ],
     "capacityMl": 300,
     "mrp": 1150,
     "businessMrp": 999,
     "businessPrice": 399,
-    "variationParentAsin": "B0HY7PRSBF"
+    "variationParentAsin": "B0HY7PRSBF",
+    "promotionPercent": 10
   },
   {
     "asin": "B0HG76X57Z",
@@ -265,13 +268,14 @@
     "images": [
       "/product7/image_14aff99e.jpg",
       "/product7/image_aafedd5a.jpg",
-      "/product7/image_b9d3da96.jpg",
-      "/product7/image_e6fbb7d1.jpg"
+      "/product7/image_e6fbb7d1.jpg",
+      "/product7/image_b9d3da96.jpg"
     ],
     "capacityMl": 300,
     "mrp": 1150,
     "businessMrp": 999,
-    "businessPrice": 399
+    "businessPrice": 399,
+    "promotionPercent": 5
   },
   {
     "asin": "B0HX8JJKZ6",
@@ -287,15 +291,16 @@
     "listingCreated": "2026-12-22 10:44:13 IST",
     "images": [
       "/product9/image_2fa4184a.jpg",
-      "/product9/image_7b94fd71.jpg",
+      "/product9/iceberg-home-decor-atlantic-iceberg-fragrance-candle-1-hs-original-imahtmamyqptnmyd.jpeg",
       "/product9/iceberg-home-decor-atlantic-iceberg-fragrance-candle-1-hs-original-imahtmakj2ggjvph.jpeg",
-      "/product9/iceberg-home-decor-atlantic-iceberg-fragrance-candle-1-hs-original-imahtmamyqptnmyd.jpeg"
+      "/product9/image_7b94fd71.jpg"
     ],
     "capacityMl": 300,
     "mrp": 1150,
     "businessMrp": 999,
     "businessPrice": 399,
-    "variationParentAsin": "B0HY7PRSBF"
+    "variationParentAsin": "B0HY7PRSBF",
+    "promotionPercent": 2
   },
   {
     "asin": "B0HFJ9FH39",
@@ -324,16 +329,17 @@
     "imageUrl": "",
     "listingCreated": "2026-12-03 15:01:05 IST",
     "images": [
-      "/product1/71-svu938AL._SL1448_.jpg",
+      "/product1/image_afa2eb50.jpg",
       "/product1/713mmXHyunL._SL1254_.jpg",
-      "/product1/image_73d2b0d0.jpg",
-      "/product1/image_afa2eb50.jpg"
+      "/product1/71-svu938AL._SL1448_.jpg",
+      "/product1/image_73d2b0d0.jpg"
     ],
     "capacityMl": 300,
     "mrp": 1150,
     "businessMrp": 999,
     "businessPrice": 399,
-    "variationParentAsin": "B0HY7PRSBF"
+    "variationParentAsin": "B0HY7PRSBF",
+    "promotionPercent": 2
   },
   {
     "asin": "B0HL3H118Z",
@@ -400,16 +406,17 @@
     "imageUrl": "",
     "listingCreated": "2026-10-27 15:31:03 IST",
     "images": [
+      "/Product3/cimage_fb029c9c.jpg",
       "/Product3/image_SL1024_.jpg",
-      "/Product3/image_8b7f712e.jpg",
       "/Product3/cimage_aaa64426.jpg",
-      "/Product3/cimage_fb029c9c.jpg"
+      "/Product3/image_8b7f712e.jpg"
     ],
     "capacityMl": 300,
     "mrp": 1150,
     "businessMrp": 999,
     "businessPrice": 399,
-    "variationParentAsin": "B0HY7PRSBF"
+    "variationParentAsin": "B0HY7PRSBF",
+    "promotionPercent": 5
   },
   {
     "asin": "B0HTQF2NMD",
@@ -424,16 +431,17 @@
     "imageUrl": "",
     "listingCreated": "2026-12-15 10:49:53 IST",
     "images": [
+      "/Product5/image_82d2e440.jpg",
       "/Product5/Ivory Flower Candle on Marble Coaster.png",
       "/Product5/Jasmine Glow Luxury Candle Advertisement.png",
-      "/Product5/image_82d2e440.jpg",
       "/Product5/image_cac0eae0.jpg"
     ],
     "capacityMl": 300,
     "mrp": 1150,
     "businessMrp": 999,
     "businessPrice": 399,
-    "variationParentAsin": "B0HY7PRSBF"
+    "variationParentAsin": "B0HY7PRSBF",
+    "promotionPercent": 5
   },
   {
     "asin": "B0HPBF26T2",
@@ -450,14 +458,15 @@
     "images": [
       "/product7/image_14aff99e.jpg",
       "/product7/image_aafedd5a.jpg",
-      "/product7/image_b9d3da96.jpg",
-      "/product7/image_e6fbb7d1.jpg"
+      "/product7/image_e6fbb7d1.jpg",
+      "/product7/image_b9d3da96.jpg"
     ],
     "capacityMl": 300,
     "mrp": 1150,
     "businessMrp": 999,
     "businessPrice": 399,
-    "variationParentAsin": "B0HY7PRSBF"
+    "variationParentAsin": "B0HY7PRSBF",
+    "promotionPercent": 5
   },
   {
     "asin": "B0HW6DJF6R",
@@ -473,15 +482,16 @@
     "listingCreated": "2026-12-15 08:03:45 IST",
     "images": [
       "/product9/image_2fa4184a.jpg",
-      "/product9/image_7b94fd71.jpg",
+      "/product9/iceberg-home-decor-atlantic-iceberg-fragrance-candle-1-hs-original-imahtmamyqptnmyd.jpeg",
       "/product9/iceberg-home-decor-atlantic-iceberg-fragrance-candle-1-hs-original-imahtmakj2ggjvph.jpeg",
-      "/product9/iceberg-home-decor-atlantic-iceberg-fragrance-candle-1-hs-original-imahtmamyqptnmyd.jpeg"
+      "/product9/image_7b94fd71.jpg"
     ],
     "capacityMl": 300,
     "mrp": 1150,
     "businessMrp": 999,
     "businessPrice": 399,
-    "variationParentAsin": "B0HY7PRSBF"
+    "variationParentAsin": "B0HY7PRSBF",
+    "promotionPercent": 10
   },
   {
     "asin": "B0HFJTBB74",
@@ -568,14 +578,15 @@
     "listingCreated": "2026-12-03 14:35:28 IST",
     "images": [
       "/product9/image_2fa4184a.jpg",
-      "/product9/image_7b94fd71.jpg",
+      "/product9/iceberg-home-decor-atlantic-iceberg-fragrance-candle-1-hs-original-imahtmamyqptnmyd.jpeg",
       "/product9/iceberg-home-decor-atlantic-iceberg-fragrance-candle-1-hs-original-imahtmakj2ggjvph.jpeg",
-      "/product9/iceberg-home-decor-atlantic-iceberg-fragrance-candle-1-hs-original-imahtmamyqptnmyd.jpeg"
+      "/product9/image_7b94fd71.jpg"
     ],
     "capacityMl": 300,
     "mrp": 1150,
     "businessMrp": 999,
-    "businessPrice": 399
+    "businessPrice": 399,
+    "promotionPercent": 2
   },
   {
     "asin": "B0HDZ7SC56",
@@ -604,16 +615,17 @@
     "imageUrl": "",
     "listingCreated": "2026-08-17 12:51:17 IST",
     "images": [
-      "/product11/image_9426f158.jpg",
-      "/product11/image_caf23a82.jpg",
+      "/product11/lavender-home-decor-aromatic-lavender-scented-candle-1-lfpc300ml-original-imaht9u5t74k7zhx.jpeg",
       "/product11/lavender-home-decor-aromatic-lavender-scented-candle-1-lfpc300ml-original-imaht9u5ehbajghv.jpeg",
-      "/product11/lavender-home-decor-aromatic-lavender-scented-candle-1-lfpc300ml-original-imaht9u5t74k7zhx.jpeg"
+      "/product11/image_9426f158.jpg",
+      "/product11/image_caf23a82.jpg"
     ],
     "capacityMl": 300,
     "mrp": 1150,
     "businessMrp": 999,
     "businessPrice": 399,
-    "variationParentAsin": "B0HY7PRSBF"
+    "variationParentAsin": "B0HY7PRSBF",
+    "promotionPercent": 10
   },
   {
     "asin": "B0HLW2J88J",
@@ -731,16 +743,17 @@
     "imageUrl": "",
     "listingCreated": "2026-08-17 12:41:55 IST",
     "images": [
-      "/product12/image_2bc05f0a.jpg",
-      "/product12/image_52c1dc3a.jpg",
       "/product12/rose-home-decor-rose-fragrance-premium-scented-soy-wax-candle-1-original-imaht9vtswujhgsy.jpeg",
-      "/product12/rose-home-decor-rose-fragrance-premium-scented-soy-wax-candle-1-original-imaht9vtycrxhggm.jpeg"
+      "/product12/rose-home-decor-rose-fragrance-premium-scented-soy-wax-candle-1-original-imaht9vtycrxhggm.jpeg",
+      "/product12/image_2bc05f0a.jpg",
+      "/product12/image_52c1dc3a.jpg"
     ],
     "capacityMl": 300,
     "mrp": 1150,
     "businessMrp": 999,
     "businessPrice": 399,
-    "variationParentAsin": "B0HY7PRSBF"
+    "variationParentAsin": "B0HY7PRSBF",
+    "promotionPercent": 5
   },
   {
     "asin": "B0HTTF5JQR",
@@ -811,15 +824,16 @@
     "imageUrl": "",
     "listingCreated": "2026-12-03 14:50:48 IST",
     "images": [
+      "/Product5/image_82d2e440.jpg",
       "/Product5/Ivory Flower Candle on Marble Coaster.png",
       "/Product5/Jasmine Glow Luxury Candle Advertisement.png",
-      "/Product5/image_82d2e440.jpg",
       "/Product5/image_cac0eae0.jpg"
     ],
     "capacityMl": 300,
     "mrp": 1150,
     "businessMrp": 999,
-    "businessPrice": 399
+    "businessPrice": 399,
+    "promotionPercent": 5
   },
   {
     "asin": "B0HLW2G2DL",

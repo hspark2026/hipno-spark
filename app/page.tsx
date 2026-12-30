@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Navbar from "../components/Navbar";
 import Contact from "../components/Contact";
+import PromotionOrder from "../components/PromotionOrder";
 
 const WHATSAPP_NUMBER = "918535035135";
 
@@ -23,6 +24,7 @@ interface Product {
   price: number;
   businessMrp: number;
   businessPrice: number;
+  promotionPercent: number;
   asin?: string;
   images: string[];
 }
@@ -47,11 +49,12 @@ const products: Product[] = [
     businessMrp: 999,
     businessPrice: 399,
     asin: "B0HTQ4CZMM",
+    promotionPercent: 2,
     images: [
-      "/product1/71-svu938AL._SL1448_.jpg",
-      "/product1/713mmXHyunL._SL1254_.jpg",
-      "/product1/image_73d2b0d0.jpg",
       "/product1/image_afa2eb50.jpg",
+      "/product1/713mmXHyunL._SL1254_.jpg",
+      "/product1/71-svu938AL._SL1448_.jpg",
+      "/product1/image_73d2b0d0.jpg",
     ],
   },
   {
@@ -72,11 +75,12 @@ const products: Product[] = [
     price: 420,
     businessMrp: 999,
     businessPrice: 399,
+    promotionPercent: 2,
     images: [
-      "/product2/image_60e66252.jpg",
-      "/product2/image_762b8de1.jpg",
       "/product2/image_910b16a9.jpg",
+      "/product2/image_762b8de1.jpg",
       "/product2/image_c628bac1.jpg",
+      "/product2/image_60e66252.jpg",
     ],
   },
   {
@@ -98,11 +102,12 @@ const products: Product[] = [
     businessMrp: 999,
     businessPrice: 399,
     asin: "B0HPG1ZW9W",
+    promotionPercent: 5,
     images: [
-      "/Product3/image_SL1024_.jpg",
-      "/Product3/image_8b7f712e.jpg",
-      "/Product3/cimage_aaa64426.jpg",
       "/Product3/cimage_fb029c9c.jpg",
+      "/Product3/image_SL1024_.jpg",
+      "/Product3/cimage_aaa64426.jpg",
+      "/Product3/image_8b7f712e.jpg",
     ],
   },
   {
@@ -124,10 +129,11 @@ const products: Product[] = [
     businessMrp: 999,
     businessPrice: 399,
     asin: "B0HX8CP23S",
+    promotionPercent: 2,
     images: [
-      "/Product4/image_1545b2c8.jpg",
       "/Product4/image_7cefb797.jpg",
       "/Product4/image_80e524a7.jpg",
+      "/Product4/image_1545b2c8.jpg",
     ],
   },
   {
@@ -149,10 +155,11 @@ const products: Product[] = [
     businessMrp: 999,
     businessPrice: 399,
     asin: "B0HTQF2NMD",
+    promotionPercent: 5,
     images: [
+      "/Product5/image_82d2e440.jpg",
       "/Product5/Ivory Flower Candle on Marble Coaster.png",
       "/Product5/Jasmine Glow Luxury Candle Advertisement.png",
-      "/Product5/image_82d2e440.jpg",
       "/Product5/image_cac0eae0.jpg",
     ],
   },
@@ -175,11 +182,12 @@ const products: Product[] = [
     businessMrp: 999,
     businessPrice: 399,
     asin: "B0HV3NLV12",
+    promotionPercent: 10,
     images: [
-      "/Product6/image_2dc65687.jpg",
+      "/Product6/image_8cabdbbd.jpg",
       "/Product6/image_6356404a.jpg",
       "/Product6/image_8c604f92.jpg",
-      "/Product6/image_8cabdbbd.jpg",
+      "/Product6/image_2dc65687.jpg",
     ],
   },
   {
@@ -201,11 +209,12 @@ const products: Product[] = [
     businessMrp: 999,
     businessPrice: 399,
     asin: "B0HPBF26T2",
+    promotionPercent: 5,
     images: [
       "/product7/image_14aff99e.jpg",
       "/product7/image_aafedd5a.jpg",
-      "/product7/image_b9d3da96.jpg",
       "/product7/image_e6fbb7d1.jpg",
+      "/product7/image_b9d3da96.jpg",
     ],
   },
   {
@@ -227,9 +236,10 @@ const products: Product[] = [
     businessMrp: 999,
     businessPrice: 399,
     asin: "B0HPFXT3P4",
+    promotionPercent: 10,
     images: [
-      "/product8/image_coffee_topbottom.jpg",
       "/product8/image_abb6c3dd.jpg",
+      "/product8/image_coffee_topbottom.jpg",
       "/product8/image_d5ac9743.jpg",
       "/product8/image_f532ac78.jpg",
     ],
@@ -253,11 +263,12 @@ const products: Product[] = [
     businessMrp: 999,
     businessPrice: 399,
     asin: "B0HW6DJF6R",
+    promotionPercent: 10,
     images: [
       "/product9/image_2fa4184a.jpg",
-      "/product9/image_7b94fd71.jpg",
-      "/product9/iceberg-home-decor-atlantic-iceberg-fragrance-candle-1-hs-original-imahtmakj2ggjvph.jpeg",
       "/product9/iceberg-home-decor-atlantic-iceberg-fragrance-candle-1-hs-original-imahtmamyqptnmyd.jpeg",
+      "/product9/iceberg-home-decor-atlantic-iceberg-fragrance-candle-1-hs-original-imahtmakj2ggjvph.jpeg",
+      "/product9/image_7b94fd71.jpg",
     ],
   },
   {
@@ -279,11 +290,12 @@ const products: Product[] = [
     businessMrp: 999,
     businessPrice: 399,
     asin: "B0HTTCGP3M",
+    promotionPercent: 5,
     images: [
+      "/product10/ocean-breeze-home-decor-ocean-breeze-scented-soy-wax-candle-in-original-imahtzpvaz3ahzym.jpeg",
+      "/product10/ocean-breeze-home-decor-ocean-breeze-scented-soy-wax-candle-in-original-imahtznkh9zzz6yx.jpeg",
       "/product10/image_7e43c17b.jpg",
       "/product10/image_8db21a33.jpg",
-      "/product10/ocean-breeze-home-decor-ocean-breeze-scented-soy-wax-candle-in-original-imahtznkh9zzz6yx.jpeg",
-      "/product10/ocean-breeze-home-decor-ocean-breeze-scented-soy-wax-candle-in-original-imahtzpvaz3ahzym.jpeg",
     ],
   },
   {
@@ -305,11 +317,12 @@ const products: Product[] = [
     businessMrp: 999,
     businessPrice: 399,
     asin: "B0HFJ3G4FH",
+    promotionPercent: 10,
     images: [
+      "/product11/lavender-home-decor-aromatic-lavender-scented-candle-1-lfpc300ml-original-imaht9u5t74k7zhx.jpeg",
+      "/product11/lavender-home-decor-aromatic-lavender-scented-candle-1-lfpc300ml-original-imaht9u5ehbajghv.jpeg",
       "/product11/image_9426f158.jpg",
       "/product11/image_caf23a82.jpg",
-      "/product11/lavender-home-decor-aromatic-lavender-scented-candle-1-lfpc300ml-original-imaht9u5ehbajghv.jpeg",
-      "/product11/lavender-home-decor-aromatic-lavender-scented-candle-1-lfpc300ml-original-imaht9u5t74k7zhx.jpeg",
     ],
   },
   {
@@ -331,11 +344,12 @@ const products: Product[] = [
     businessMrp: 999,
     businessPrice: 399,
     asin: "B0HFJCC4W1",
+    promotionPercent: 5,
     images: [
-      "/product12/image_2bc05f0a.jpg",
-      "/product12/image_52c1dc3a.jpg",
       "/product12/rose-home-decor-rose-fragrance-premium-scented-soy-wax-candle-1-original-imaht9vtswujhgsy.jpeg",
       "/product12/rose-home-decor-rose-fragrance-premium-scented-soy-wax-candle-1-original-imaht9vtycrxhggm.jpeg",
+      "/product12/image_2bc05f0a.jpg",
+      "/product12/image_52c1dc3a.jpg",
     ],
   },
   {
@@ -355,11 +369,12 @@ const products: Product[] = [
     "businessMrp": 999,
     "businessPrice": 399,
     "asin": "B0HX8JJKZ6",
+    promotionPercent: 2,
     "images": [
       "/product9/image_2fa4184a.jpg",
-      "/product9/image_7b94fd71.jpg",
+      "/product9/iceberg-home-decor-atlantic-iceberg-fragrance-candle-1-hs-original-imahtmamyqptnmyd.jpeg",
       "/product9/iceberg-home-decor-atlantic-iceberg-fragrance-candle-1-hs-original-imahtmakj2ggjvph.jpeg",
-      "/product9/iceberg-home-decor-atlantic-iceberg-fragrance-candle-1-hs-original-imahtmamyqptnmyd.jpeg"
+      "/product9/image_7b94fd71.jpg",
     ]
   },
   {
@@ -379,11 +394,12 @@ const products: Product[] = [
     "businessMrp": 999,
     "businessPrice": 399,
     "asin": "B0HG76X57Z",
+    promotionPercent: 5,
     "images": [
       "/product7/image_14aff99e.jpg",
       "/product7/image_aafedd5a.jpg",
+      "/product7/image_e6fbb7d1.jpg",
       "/product7/image_b9d3da96.jpg",
-      "/product7/image_e6fbb7d1.jpg"
     ]
   },
 ];
@@ -392,19 +408,6 @@ function ProductCard({ product }: { product: Product }) {
   const [activeImg, setActiveImg] = useState(product.images[0]);
   const discount = Math.round(((product.mrp - product.price) / product.mrp) * 100);
 
-  const orderMessage = [
-    "Hello HIPNO-SPARK!",
-    "",
-    "I want to order:",
-    `Product: ${product.name}`,
-    `Size: ${product.capacityMl} ML`,
-    ...(product.weight ? [`Weight: ${product.weight}`] : []),
-    `Wax: ${product.wax}`,
-    `Price: ₹${product.price}`,
-    "Delivery City:",
-    "",
-    "Please share availability and delivery details.",
-  ].join("\n");
   const businessMessage = [
     "Hello HIPNO-SPARK!",
     "I am interested in a business order:",
@@ -414,12 +417,12 @@ function ProductCard({ product }: { product: Product }) {
   ].join("\n");
 
   return (
-    <article className="bg-[#121212] border border-[#D4AF37]/30 rounded-2xl overflow-hidden flex flex-col hover:border-[#D4AF37] transition-all duration-300 shadow-xl shadow-black/40">
-      <div className="relative bg-black h-72 w-full overflow-hidden">
+    <article className="min-w-0 bg-[#121212] border border-[#D4AF37]/30 rounded-2xl overflow-hidden flex flex-col hover:border-[#D4AF37] transition-all duration-300 shadow-xl shadow-black/40">
+      <div className="relative aspect-[4/5] w-full overflow-hidden bg-black">
         <img
           src={activeImg}
           alt={product.name}
-          className="w-full h-full object-cover"
+          className="w-full h-full object-contain"
           loading="lazy"
         />
         <span className="absolute top-3 left-3 bg-[#D4AF37] text-black text-xs font-bold px-3 py-1 rounded-full">
@@ -436,7 +439,8 @@ function ProductCard({ product }: { product: Product }) {
             key={img}
             type="button"
             onClick={() => setActiveImg(img)}
-            aria-label={`View ${product.name} image ${idx + 1}`}
+            aria-label={idx === 0 ? `View ${product.name} front image` : `View ${product.name} image ${idx + 1}`}
+            aria-pressed={activeImg === img}
             className={`w-12 h-12 rounded-lg overflow-hidden border-2 transition ${
               activeImg === img
                 ? "border-[#D4AF37] scale-105"
@@ -446,7 +450,7 @@ function ProductCard({ product }: { product: Product }) {
             <img
               src={img}
               alt={`${product.name} view ${idx + 1}`}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-contain bg-black"
               loading="lazy"
             />
           </button>
@@ -494,9 +498,12 @@ function ProductCard({ product }: { product: Product }) {
           </div>
         </div>
         <div className="mt-auto pt-4 space-y-2">
-          <a href={whatsappLink(orderMessage)} target="_blank" rel="noopener noreferrer" className="block w-full text-center bg-[#D4AF37] text-black font-bold py-3 rounded-xl hover:bg-[#F3E5AB] transition">
-            Order on WhatsApp
-          </a>
+          <PromotionOrder
+            productName={product.name}
+            price={product.price}
+            promotionPercent={product.promotionPercent}
+            details={[`Size: ${product.capacityMl} ML`, ...(product.weight ? [`Weight: ${product.weight}`] : []), `Wax: ${product.wax}`]}
+          />
           <a href={whatsappLink(businessMessage)} target="_blank" rel="noopener noreferrer" className="block w-full rounded-xl border border-[#D4AF37]/40 py-2.5 text-center text-sm font-semibold text-[#F3E5AB] hover:border-[#D4AF37]">
             Business enquiry
           </a>
@@ -544,7 +551,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="collection" className="max-w-7xl mx-auto px-5 py-12 scroll-mt-20">
+      <section id="collection" className="w-full max-w-7xl mx-auto px-3 sm:px-5 py-12 scroll-mt-20">
         <div className="text-center mb-12">
           <p className="text-[#D4AF37] text-xs tracking-[0.3em] uppercase">
             Discover Your Signature Fragrance
@@ -553,13 +560,13 @@ export default function Home() {
             300 ML Candle Collection
           </h2>
           <p className="text-gray-400 text-sm mt-4">
-            Explore our 300 ML handcrafted scented candles. Retail price ₹420; eligible business orders ₹399.
+            Retail ₹420 per candle; eligible business orders ₹399. Website promotion: buy 2 or more of the same fragrance to unlock 2%, 5% or 10% off, depending on the fragrance.
           </p>
           <a href="/amazon-catalogue#300ml" className="inline-block mt-4 text-sm text-[#E8D18A] underline underline-offset-4">Browse the Amazon catalogue</a>
           <div className="w-20 h-0.5 bg-[#D4AF37] mx-auto mt-5" />
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-7">
+        <div className="grid min-w-0 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-7">
           {products.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
