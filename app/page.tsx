@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Navbar from "../components/Navbar";
 import PromotionOrder from "../components/PromotionOrder";
+import { useCart, cartItemId } from "../components/CartProvider";
 
 const WHATSAPP_NUMBER = "918535035135";
 
@@ -412,6 +413,8 @@ function familyFor(product: Product): Exclude<ScentFamily, "All fragrances"> {
   return "Floral";
 }
 
+const cartProductFor = (product: Product) => ({ id: cartItemId(product.asin, product.name), name: product.name, image: product.images[0], price: product.price, promotionPercent: product.promotionPercent });
+
 const rupees = (value: number) => `₹${value.toLocaleString("en-IN")}`;
 
 function Gallery({ product, compact = false }: { product: Product; compact?: boolean }) {
@@ -434,6 +437,7 @@ function Gallery({ product, compact = false }: { product: Product; compact?: boo
 }
 
 function ProductCard({ product, onOpen }: { product: Product; onOpen: () => void }) {
+  const cart = useCart();
   return (
     <article className="product-card">
       <Gallery product={product} compact />
@@ -443,7 +447,7 @@ function ProductCard({ product, onOpen }: { product: Product; onOpen: () => void
         <p className="product-note">{product.subtitle}</p>
         <div className="card-price"><strong>{rupees(product.price)}</strong><s>{rupees(product.mrp)}</s></div>
         <div className="card-benefits"><p className="offer-line">Buy 2+ &amp; save {product.promotionPercent}%</p><span>Business {rupees(product.businessPrice)}</span></div>
-        <button type="button" className="button button-outline card-action" onClick={onOpen}>View &amp; order <span aria-hidden="true">→</span></button>
+        <div className="card-actions"><button type="button" className="button button-primary" onClick={() => cart.add(cartProductFor(product))} aria-label={`Add ${product.name} to cart`}>Add to Cart <span aria-hidden="true">+</span></button><button type="button" className="button button-outline" onClick={onOpen}>Details <span aria-hidden="true">→</span></button></div>
       </div>
     </article>
   );
@@ -465,8 +469,8 @@ function ProductDetail({ product, onClose }: { product: Product; onClose: () => 
 
   return (
     <dialog ref={ref} className="product-dialog" aria-label={`${product.name} product details`} onClose={onClose} onClick={(event) => { if (event.target === event.currentTarget) ref.current?.close(); }}>
+      <div className="dialog-topbar"><button className="dialog-close" type="button" onClick={() => ref.current?.close()} aria-label="Close product details">×</button></div>
       <div className="detail-wrapper">
-        <button className="dialog-close" type="button" onClick={() => ref.current?.close()} aria-label="Close product details">×</button>
         <div className="detail-photo"><Gallery product={product} /></div>
         <div className="detail-info">
           <p className="eyebrow">{familyFor(product)} / {product.capacityMl} ML</p>
@@ -475,7 +479,7 @@ function ProductDetail({ product, onClose }: { product: Product; onClose: () => 
           <div className="card-price detail-price"><strong>{rupees(product.price)}</strong><s>{rupees(product.mrp)}</s></div>
           <p className="detail-description">{product.description}</p>
           <dl className="detail-spec"><div><dt>Wax</dt><dd>{product.wax}</dd></div><div><dt>Capacity</dt><dd>{product.capacityMl} ML</dd></div>{product.weight && <div><dt>Weight</dt><dd>{product.weight}</dd></div>}</dl>
-          <PromotionOrder productName={product.name} price={product.price} promotionPercent={product.promotionPercent} details={[`Size: ${product.capacityMl} ML`, ...(product.weight ? [`Weight: ${product.weight}`] : []), `Wax: ${product.wax}`]} />
+          <PromotionOrder productName={product.name} price={product.price} promotionPercent={product.promotionPercent} cartProduct={cartProductFor(product)} onCartAdded={() => ref.current?.close()} details={[`Size: ${product.capacityMl} ML`, ...(product.weight ? [`Weight: ${product.weight}`] : []), `Wax: ${product.wax}`]} />
           <div className="detail-business">
             <div><p className="eyebrow">Business orders</p><p><strong>{rupees(product.businessPrice)}</strong> <s>{rupees(product.businessMrp)}</s></p></div>
             <a href={whatsappLink(businessMessage)} target="_blank" rel="noopener noreferrer" className="text-link">Enquire <span aria-hidden="true">↗</span></a>

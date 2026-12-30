@@ -1,19 +1,23 @@
 "use client";
 
 import { useState } from "react";
+import { useCart, type CartProduct } from "./CartProvider";
 
 type PromotionOrderProps = {
   productName: string;
   price: number;
   promotionPercent: number;
   details?: string[];
+  cartProduct?: CartProduct;
+  onCartAdded?: () => void;
 };
 
 const money = (paise: number) =>
   new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", minimumFractionDigits: paise % 100 === 0 ? 0 : 2, maximumFractionDigits: 2 }).format(paise / 100);
 
-export default function PromotionOrder({ productName, price, promotionPercent, details = [] }: PromotionOrderProps) {
+export default function PromotionOrder({ productName, price, promotionPercent, details = [], cartProduct, onCartAdded }: PromotionOrderProps) {
   const [quantity, setQuantity] = useState(1);
+  const cart = useCart();
   const basePaise = Math.round(price * 100);
   const minimumQuantity = 2;
   const qualifies = quantity >= minimumQuantity;
@@ -51,7 +55,8 @@ export default function PromotionOrder({ productName, price, promotionPercent, d
         </div>
         <div className="order-total" aria-live="polite"><div><span>Product total</span><strong>{money(totalPaise)}</strong></div><p>{qualifies ? `Promotion applied · You save ${money(savedPaise)}` : "Add one more candle to unlock the offer."}</p></div>
       </div>
-      <a href={orderUrl} target="_blank" rel="noopener noreferrer" className="button button-primary full-width">Order on WhatsApp <span aria-hidden="true">↗</span></a>
+      {cartProduct && <button type="button" className="button button-primary full-width" onClick={() => { onCartAdded?.(); cart.add(cartProduct, quantity); }}>Add to Cart <span aria-hidden="true">+</span></button>}
+      <a href={orderUrl} target="_blank" rel="noopener noreferrer" className={cartProduct ? "button button-outline full-width" : "button button-primary full-width"}>Order on WhatsApp <span aria-hidden="true">↗</span></a>
       <p className="delivery-note">Availability and delivery charges confirmed on WhatsApp.</p>
     </div>
   );
