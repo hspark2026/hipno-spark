@@ -32,6 +32,9 @@ export default function CheckoutPage() {
         const stored = response.status === 201 && data.stored === true;
         setResult({ order: data.order, stored, message: data.message });
         if (stored) {
+          // A saved request is not a paid purchase.
+          const analytics = window as Window & { gtag?: (...args: unknown[]) => void };
+          analytics.gtag?.("event", "order_request", { currency: "INR", transaction_id: data.order.id });
           cart.clear();
           window.history.replaceState(null, "", "/checkout?status=order-received");
         }
