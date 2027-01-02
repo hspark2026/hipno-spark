@@ -69,6 +69,7 @@ export default function CartProvider({ children }: { children: ReactNode }) {
         ? current.map(item => item.id === product.id ? { ...product, quantity: Math.min(999, item.quantity + amount) } : item)
         : [...current, { ...product, quantity: amount }];
     });
+    (window as Window & { gtag?: (...args: unknown[]) => void }).gtag?.("event", "add_to_cart", { currency: "INR", value: product.price * amount, items: [{ item_id: product.id, item_name: product.name, price: product.price, quantity: amount }] });
     setOpened(true);
   }
   function change(id: string, delta: number) {
@@ -142,7 +143,7 @@ function CartDrawer({ items, onClose, change, remove }: { items: CartLine[]; onC
             <div><span>Promotion savings</span><strong className="cart-saving">−{money(subtotal - total)}</strong></div>
             <div className="cart-grand-total"><span>Product total</span><strong aria-live="polite">{money(total)}</strong></div>
             <p>Delivery charges and stock are confirmed by email. Mix & match: buy any 2 or more 300 ML candles. Each candle receives its assigned discount.</p>
-            <a href="/checkout" className="button button-primary full-width">Proceed to checkout <span aria-hidden="true">→</span></a><a href={emailLink("HIPNO-SPARK | Website cart order", message)} className="text-link cart-email-link">Or email cart order ↗</a>
+            <a href="/checkout" onClick={() => (window as Window & { gtag?: (...args: unknown[]) => void }).gtag?.("event", "begin_checkout", { currency: "INR", value: total / 100, items: items.map(item => ({ item_id: item.id, item_name: item.name, price: lineTotal(item, qualifies).unit / 100, quantity: item.quantity })) })} className="button button-primary full-width">Proceed to checkout <span aria-hidden="true">→</span></a><a href={emailLink("HIPNO-SPARK | Website cart order", message)} className="text-link cart-email-link">Or email cart order ↗</a>
             <button type="button" className="button button-outline full-width" onClick={() => ref.current?.close()}>Continue shopping</button>
           </footer>
         </> : <div className="cart-empty"><p className="display-heading">Your cart is empty.</p><p>Choose a fragrance that feels like you.</p><a href="/#collection" className="button button-primary" onClick={() => ref.current?.close()}>Explore candles →</a></div>}
