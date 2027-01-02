@@ -47,9 +47,10 @@ export default function CheckoutPage() {
     <main className="storefront">
       <Navbar />
       <div className="content-width checkout-page">
-        <header className="checkout-heading no-print"><p className="eyebrow">HIPNO-SPARK · Order request</p><h1 className="display-heading">{result ? (result.stored ? "Order request confirmed." : "Your order draft.") : "Checkout."}</h1><p>Online payments are not connected yet. Confirm stock, delivery fees and payment instructions with HIPNO-SPARK.</p></header>
+        <header className="checkout-heading no-print"><p className="eyebrow">HIPNO-SPARK · Order request</p><h1 className="display-heading">{result ? (result.stored ? "Order request confirmed." : "Your order draft.") : "Checkout."}</h1><p>Direct UPI payment is available after HIPNO-SPARK confirms stock and the final total including delivery.</p></header>
         {result ? <div className="checkout-result">
           <div className="order-feedback no-print"><h2>{result.stored ? "Order request received" : "Your draft is ready to send"}</h2><p>{result.stored ? "Your request has been saved. Payment is pending; delivery and payment details will be confirmed by the seller." : result.message || "Your request has not been submitted online. Send the email draft to place your request."}</p><a className="button button-primary" href={emailLink(`HIPNO-SPARK | Order request ${result.order.id}`, orderEmail(result.order))}>Email {result.stored ? "order details" : "order request"} ↗</a><a className="button button-outline" href="/#collection">Continue shopping</a></div>
+          {result.stored && <section className="order-feedback no-print"><h2>Direct UPI payment</h2><p>Wait for HIPNO-SPARK to confirm the final amount including delivery before paying. UPI ID: <strong>7456908809@kotakbank</strong>. Verify the recipient name Rajan Tomar in your UPI app.</p><p>After payment, email your order ID and UPI transaction reference. Payment is pending until the seller verifies receipt in the bank account.</p><a className="button button-outline" href={emailLink(`HIPNO-SPARK | Payment reference ${result.order.id}`, `Order ID: ${result.order.id}\nUPI transaction reference: \nAmount paid: \n`)}>Send payment reference</a></section>}
           <OrderBill order={result.order} />
         </div> : !cart.ready ? <p className="checkout-empty">Loading your cart…</p> : !quote ? <div className="checkout-empty"><h2>{cartError || "Your cart is empty."}</h2><a href="/#collection" className="button button-primary">Shop candles</a></div> : <div className="checkout-grid">
           <form onSubmit={submit} className="checkout-form no-print">
@@ -62,7 +63,7 @@ export default function CheckoutPage() {
             <div className="checkout-fields"><label>City<input name="city" autoComplete="address-level2" minLength={2} maxLength={100} required /></label><label>State<input name="state" autoComplete="address-level1" required minLength={2} maxLength={100} /></label></div>
             <label>PIN code<input name="pincode" autoComplete="postal-code" inputMode="numeric" required pattern="[1-9][0-9]{5}" maxLength={6} /></label>
             <div className="checkout-trap" aria-hidden="true"><label>Leave blank<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
-            <p className="form-note">No online payment will be taken now. A pro forma bill will be prepared for your request.</p>
+            <p className="form-note">Submit your order request first. Pay by UPI only after the seller confirms the final amount.</p>
             {error && <p role="alert" className="form-error">{error}</p>}
             <button className="button button-primary full-width" disabled={loading} type="submit">{loading ? "Preparing order…" : "Prepare order & bill"} <span aria-hidden="true">→</span></button>
           </form>
