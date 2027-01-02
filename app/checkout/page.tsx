@@ -29,8 +29,12 @@ export default function CheckoutPage() {
       const response = await fetch("/api/orders", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ items: cart.items.map(({ id, quantity }) => ({ id, quantity })), customer, website: form.get("website") || "" }) });
       const data = await response.json();
       if (data.order) {
-        setResult({ order: data.order, stored: data.stored === true, message: data.message });
-        if (data.stored === true) cart.clear();
+        const stored = response.status === 201 && data.stored === true;
+        setResult({ order: data.order, stored, message: data.message });
+        if (stored) {
+          cart.clear();
+          window.history.replaceState(null, "", "/checkout?status=order-received");
+        }
       } else setError(data.error || "Could not prepare your order. Please try again.");
     } catch { setError("Could not connect. Your cart has been kept. Please try again."); }
     finally { setLoading(false); }
@@ -40,7 +44,7 @@ export default function CheckoutPage() {
     <main className="storefront">
       <Navbar />
       <div className="content-width checkout-page">
-        <header className="checkout-heading no-print"><p className="eyebrow">HIPNO-SPARK · Order request</p><h1 className="display-heading">{result ? "Your order summary." : "Checkout."}</h1><p>Online payments are not connected yet. Confirm stock, delivery fees and payment instructions with HIPNO-SPARK.</p></header>
+        <header className="checkout-heading no-print"><p className="eyebrow">HIPNO-SPARK · Order request</p><h1 className="display-heading">{result ? (result.stored ? "Order request confirmed." : "Your order draft.") : "Checkout."}</h1><p>Online payments are not connected yet. Confirm stock, delivery fees and payment instructions with HIPNO-SPARK.</p></header>
         {result ? <div className="checkout-result">
           <div className="order-feedback no-print"><h2>{result.stored ? "Order request received" : "Your draft is ready to send"}</h2><p>{result.stored ? "Your request has been saved. Payment is pending; delivery and payment details will be confirmed by the seller." : result.message || "Your request has not been submitted online. Send the email draft to place your request."}</p><a className="button button-primary" href={emailLink(`HIPNO-SPARK | Order request ${result.order.id}`, orderEmail(result.order))}>Email {result.stored ? "order details" : "order request"} ↗</a><a className="button button-outline" href="/#collection">Continue shopping</a></div>
           <OrderBill order={result.order} />
